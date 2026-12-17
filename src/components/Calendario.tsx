@@ -1,27 +1,35 @@
 import { nivel, semanas } from "@/lib/contribuicoes";
 
-const CORES = ["#18181b", "#3b2f63", "#5b45a6", "#8167e0", "#b9a6ff"];
+const CORES = ["#151b23", "#033a16", "#196c2e", "#2ea043", "#56d364"];
 const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 
-/** Calendário de contribuições (um quadrado por dia), parecido com o do GitHub. */
+/** Calendário de contribuições (um quadrado por dia), no estilo do GitHub. */
 export function Calendario({ dias, de, ate }: { dias: Record<string, number>; de: string; ate: string }) {
   const cols = semanas(dias, de, ate);
-  const rotulos = cols.map((s, i) => {
-    const primeiro = s.find((c) => c.data.endsWith("-01") || (i === 0 && !c.fora));
-    return primeiro ? MESES[Number(primeiro.data.slice(5, 7)) - 1] : "";
+  // Rótulo do mês só na primeira semana em que ele aparece.
+  const mesDa = (i: number) => cols[i]?.find((c) => !c.fora)?.data.slice(5, 7) ?? "";
+  const rotulos = cols.map((_, i) => {
+    const mes = mesDa(i);
+    return mes && mes !== mesDa(i - 1) ? MESES[Number(mes) - 1] : "";
   });
 
   return (
-    <figure className="overflow-x-auto pb-2">
-      <div className="inline-flex flex-col gap-1.5">
-        <div className="flex gap-[3px] pl-7 font-mono text-[10px] text-apagado" aria-hidden>
+    <figure className="overflow-x-auto">
+      <div className="inline-flex flex-col gap-1">
+        <div className="flex gap-[3px] pl-8 text-xs text-texto" aria-hidden>
           {rotulos.map((r, i) => (
-            <span key={i} className="w-[13px] overflow-visible whitespace-nowrap">{r}</span>
+            <span key={i} className="w-[11px] overflow-visible whitespace-nowrap">{r}</span>
           ))}
         </div>
         <div className="flex gap-[3px]">
-          <div className="mr-1 flex w-6 flex-col justify-between py-[1px] font-mono text-[10px] text-apagado" aria-hidden>
-            <span>dom</span><span>qua</span><span>sáb</span>
+          <div className="mr-1 grid w-7 grid-rows-7 gap-[3px] text-xs text-texto" aria-hidden>
+            <span />
+            <span className="leading-[11px]">seg</span>
+            <span />
+            <span className="leading-[11px]">qua</span>
+            <span />
+            <span className="leading-[11px]">sex</span>
+            <span />
           </div>
           {cols.map((semana, i) => (
             <div key={i} className="flex flex-col gap-[3px]">
@@ -29,19 +37,19 @@ export function Calendario({ dias, de, ate }: { dias: Record<string, number>; de
                 <span
                   key={c.data}
                   title={c.fora ? undefined : `${c.total} commit${c.total === 1 ? "" : "s"} em ${c.data.split("-").reverse().join("/")}`}
-                  className="h-[13px] w-[13px] rounded-[3px]"
-                  style={{ background: c.fora ? "transparent" : CORES[nivel(c.total)] }}
+                  className="h-[11px] w-[11px] rounded-[2px] outline outline-1 -outline-offset-1 outline-white/5"
+                  style={{ background: c.fora ? "transparent" : CORES[nivel(c.total)], outlineColor: c.fora ? "transparent" : undefined }}
                 />
               ))}
             </div>
           ))}
         </div>
-        <div className="flex items-center justify-end gap-1 font-mono text-[10px] text-apagado">
-          menos
+        <div className="mt-1 flex items-center justify-end gap-1 text-xs text-suave">
+          Menos
           {CORES.map((cor) => (
-            <span key={cor} className="h-[11px] w-[11px] rounded-[3px]" style={{ background: cor }} />
+            <span key={cor} className="h-[11px] w-[11px] rounded-[2px]" style={{ background: cor }} />
           ))}
-          mais
+          Mais
         </div>
       </div>
       <figcaption className="sr-only">Calendário de commits por dia</figcaption>

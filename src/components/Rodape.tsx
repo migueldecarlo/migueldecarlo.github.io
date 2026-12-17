@@ -2,22 +2,16 @@
 
 export function Rodape() {
   return (
-    <footer id="contato" className="border-t border-borda/70">
-      <div className="mx-auto flex max-w-5xl flex-col gap-6 px-5 py-12 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="font-mono text-xs text-apagado">{"// contato"}</p>
-          <p className="mt-2 text-lg font-semibold">Vamos conversar?</p>
-          <a href={`mailto:${perfil.email}`} className="mt-1 inline-block text-suave underline decoration-borda underline-offset-4 hover:text-acento">
-            {perfil.email}
-          </a>
-        </div>
-        <ul className="flex flex-wrap gap-2 font-mono text-[13px]">
-          <li><a className="rounded border border-borda px-3 py-1.5 text-suave hover:border-acento hover:text-texto" href={perfil.linkedin}>LinkedIn ↗</a></li>
-          <li><a className="rounded border border-borda px-3 py-1.5 text-suave hover:border-acento hover:text-texto" href={perfil.github}>GitHub ↗</a></li>
-          <li><a className="rounded border border-borda px-3 py-1.5 text-suave hover:border-acento hover:text-texto" href={perfil.curriculo}>Currículo (PDF) ↓</a></li>
+    <footer className="mx-auto mt-10 w-full max-w-[1280px] px-4 pb-10 md:px-6 lg:px-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-borda pt-8 text-xs text-suave">
+        <span>© 2026 {perfil.nome} · feito com Next.js e publicado no GitHub Pages</span>
+        <ul className="flex gap-6">
+          <li><a className="hover:text-link hover:underline" href={perfil.linkedin}>LinkedIn</a></li>
+          <li><a className="hover:text-link hover:underline" href={perfil.github}>GitHub</a></li>
+          <li><a className="hover:text-link hover:underline" href={`mailto:${perfil.email}`}>E-mail</a></li>
+          <li><a className="hover:text-link hover:underline" href={perfil.curriculo}>Currículo</a></li>
         </ul>
       </div>
-      <p className="pb-8 text-center font-mono text-[11px] text-apagado">{perfil.nome} · {perfil.cidade} · feito com Next.js</p>
     </footer>
   );
 }

@@ -1,37 +1,28 @@
 import Link from "next/link";
 import { perfil } from "@/data/perfil";
-
-const links = [
-  { href: "/projetos", rotulo: "projetos" },
-  { href: "/stack", rotulo: "stack" },
-  { href: "/contribuicoes", rotulo: "contribuições" },
-];
+import { projetos } from "@/data/projetos";
+import { stack } from "@/data/stack";
+import { Abas } from "./Abas";
+import { IcoDownload } from "./Icones";
 
 export function Cabecalho() {
   return (
-    <header className="sticky top-0 z-40 border-b border-borda/70 bg-fundo/80 backdrop-blur">
-      <nav className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-5" aria-label="Principal">
-        <Link href="/" className="font-mono text-sm font-semibold tracking-tight">
-          <span className="text-acento">~/</span>miguel
+    <header className="border-b border-borda bg-topo">
+      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-4 md:px-6 lg:px-8">
+        <Link href="/" className="flex items-center gap-3 text-sm font-semibold">
+          <span className="grid h-8 w-8 place-items-center rounded-full border border-borda font-mono text-xs text-texto">~/</span>
+          {perfil.usuario}
         </Link>
-        <ul className="flex items-center gap-1 font-mono text-[13px] sm:gap-2">
-          {links.map((l) => (
-            <li key={l.href}>
-              <Link href={l.href} className="rounded px-2 py-1.5 text-suave transition hover:bg-superficie-2 hover:text-texto">
-                {l.rotulo}
-              </Link>
-            </li>
-          ))}
-          <li className="hidden sm:block">
-            <a
-              href={perfil.curriculo}
-              className="ml-1 rounded border border-borda px-2.5 py-1.5 text-texto transition hover:border-acento hover:text-acento"
-            >
-              currículo ↓
-            </a>
-          </li>
-        </ul>
-      </nav>
+        <a
+          href={perfil.curriculo}
+          className="flex items-center gap-2 rounded-md border border-borda bg-superficie-2 px-3 py-1.5 text-sm font-medium hover:bg-[#262c36]"
+        >
+          <IcoDownload className="text-suave" /> Currículo
+        </a>
+      </div>
+      <div className="mx-auto max-w-[1280px] px-4 pb-2 md:px-6 lg:px-8">
+        <Abas projetos={projetos.length} tecnologias={stack.length} />
+      </div>
     </header>
   );
 }
