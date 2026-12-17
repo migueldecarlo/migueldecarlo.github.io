@@ -132,7 +132,7 @@ export const projetos: Projeto[] = [
     logo: "/projetos/snackpay.png",
     visibilidade: "Interno",
     tipo: "Estágio no BNE · sistema interno · em equipe",
-    periodo: "jul. 2026 – out. 2026",
+    periodo: "jun. 2026 – out. 2026",
     resumo: "Lanchonete de autoatendimento dos colaboradores do BNE: compra de salgados, doces e bebidas com Pix, reconhecimento facial num tablet e controle de estoque.",
     topicos: ["csharp", "dotnet", "aspnet-core", "entity-framework", "sql-server", "nextjs"],
     problema:

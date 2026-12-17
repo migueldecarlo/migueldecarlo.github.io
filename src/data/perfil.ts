@@ -12,14 +12,14 @@ export const perfil = {
   curriculo: "/miguel-de-carlo-gomes-cv.pdf",
   resumo:
     "Desenvolvo APIs em C# e .NET e gosto de entregar a funcionalidade inteira, do banco até a tela. Hoje faço estágio no BNE, onde trabalho no MoveOn, o sistema interno de gestão de pessoas.",
-  inicioEstagio: "2026-07-15",
+  inicioEstagio: "2026-06-01",
 };
 
 export const experiencia = {
   cargo: "Estagiário de Desenvolvimento Back-end",
   empresa: "BNE, Banco Nacional de Empregos",
   programa: "Escola de TI BNE",
-  periodo: "jul. 2026 até hoje",
+  periodo: "jun. 2026 até hoje",
 };
 
 // O que a "API" do topo da página responde. Só fatos confirmados.

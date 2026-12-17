@@ -38,7 +38,7 @@ export const stack: Tecnologia[] = [
     sigla: ".NET",
     cor: "#7b61ff",
     categoria: "Back-end",
-    desde: "jul. 2026",
+    desde: "jun. 2026",
     oQueE:
       ".NET é a plataforma da Microsoft para rodar aplicações escritas em C#. Ela traz o runtime, as bibliotecas e as ferramentas para criar APIs, sites, serviços e apps.",
     comoUso: [
@@ -54,7 +54,7 @@ export const stack: Tecnologia[] = [
     sigla: "API",
     cor: "#5c2d91",
     categoria: "Back-end",
-    desde: "jul. 2026",
+    desde: "jun. 2026",
     oQueE:
       "ASP.NET Core é o framework do .NET para construir APIs e aplicações web. Ele recebe as requisições HTTP, passa pelos middlewares (autenticação, erros) e entrega para o controller certo.",
     comoUso: [
@@ -70,7 +70,7 @@ export const stack: Tecnologia[] = [
     sigla: "EF",
     cor: "#68217a",
     categoria: "Back-end",
-    desde: "jul. 2026",
+    desde: "jun. 2026",
     oQueE:
       "Entity Framework Core é um ORM: ele traduz classes C# em tabelas do banco e consultas LINQ em SQL, para que o código fale com o banco sem escrever SQL à mão o tempo todo.",
     comoUso: [
@@ -104,7 +104,7 @@ export const stack: Tecnologia[] = [
     sigla: "SQL",
     cor: "#cc2927",
     categoria: "Banco de dados",
-    desde: "jul. 2026",
+    desde: "jun. 2026",
     oQueE:
       "SQL Server é o banco de dados relacional da Microsoft. Guarda os dados em tabelas ligadas por chaves e responde consultas em SQL.",
     comoUso: [
@@ -137,7 +137,7 @@ export const stack: Tecnologia[] = [
     sigla: "N",
     cor: "#ededef",
     categoria: "Front-end",
-    desde: "ago. 2026",
+    desde: "jun. 2026",
     oQueE:
       "Next.js é um framework de React para criar sites e aplicações web, com rotas por pastas, renderização no servidor e geração de páginas estáticas.",
     comoUso: [
@@ -152,7 +152,7 @@ export const stack: Tecnologia[] = [
     sigla: "⚛",
     cor: "#61dafb",
     categoria: "Front-end",
-    desde: "ago. 2026",
+    desde: "jun. 2026",
     oQueE:
       "React é uma biblioteca para construir interfaces a partir de componentes: pedaços de tela que recebem dados e se atualizam sozinhos quando esses dados mudam.",
     comoUso: [
@@ -167,7 +167,7 @@ export const stack: Tecnologia[] = [
     sigla: "TS",
     cor: "#3178c6",
     categoria: "Front-end",
-    desde: "ago. 2026",
+    desde: "jun. 2026",
     oQueE:
       "TypeScript é JavaScript com tipos. Os tipos pegam erros antes de o código rodar, como chamar uma função com o dado errado.",
     comoUso: [
@@ -197,7 +197,7 @@ export const stack: Tecnologia[] = [
     sigla: "AZ",
     cor: "#0078d4",
     categoria: "Ferramentas",
-    desde: "jul. 2026",
+    desde: "jun. 2026",
     oQueE:
       "Azure DevOps é a plataforma da Microsoft para times de software: quadro de tarefas (Boards), repositórios Git (Repos), pull requests e pipelines de build e deploy.",
     comoUso: [
@@ -242,7 +242,7 @@ export const stack: Tecnologia[] = [
     sigla: "AI",
     cor: "#de7356",
     categoria: "Ferramentas",
-    desde: "jul. 2026",
+    desde: "jun. 2026",
     oQueE:
       "Claude Code é um agente de IA para programação que trabalha direto no terminal e no repositório: lê o código, propõe mudanças e roda comandos.",
     comoUso: [
@@ -257,7 +257,7 @@ export const stack: Tecnologia[] = [
     sigla: "RD",
     cor: "#dd1265",
     categoria: "Ferramentas",
-    desde: "jul. 2026",
+    desde: "jun. 2026",
     oQueE: "Rider é a IDE da JetBrains para .NET: editor, depurador, testes e refatoração num lugar só.",
     comoUso: ["É onde desenvolvo e depuro a API do MoveOn no dia a dia."],
     projetos: ["moveon"],
