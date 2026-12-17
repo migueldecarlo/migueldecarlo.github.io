@@ -1,17 +1,25 @@
-﻿import { perfil } from "@/data/perfil";
+﻿import Link from "next/link";
+import { perfil } from "@/data/perfil";
 
 export function Rodape() {
   return (
-    <footer className="mx-auto mt-10 w-full max-w-[1280px] px-4 pb-10 md:px-6 lg:px-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-borda pt-8 text-xs text-suave">
-        <span>© 2026 {perfil.nome} · feito com Next.js e publicado no GitHub Pages</span>
-        <ul className="flex gap-6">
-          <li><a className="hover:text-link hover:underline" href={perfil.linkedin}>LinkedIn</a></li>
-          <li><a className="hover:text-link hover:underline" href={perfil.github}>GitHub</a></li>
-          <li><a className="hover:text-link hover:underline" href={`mailto:${perfil.email}`}>E-mail</a></li>
-          <li><a className="hover:text-link hover:underline" href={perfil.curriculo}>Currículo</a></li>
+    <footer className="mt-28 bg-noite text-[#cfcae6]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[1.4fr_1fr] md:px-8">
+        <div>
+          <p className="titulo text-4xl text-white md:text-6xl">Vamos conversar?</p>
+          <p className="mt-5 max-w-md">Estou buscando oportunidades como desenvolvedor back-end .NET. O jeito mais rápido de falar comigo é por e-mail ou pelo LinkedIn.</p>
+          <a href={`mailto:${perfil.email}`} className="mt-7 inline-block rounded-full bg-violeta px-5 py-2.5 font-medium break-all text-white hover:bg-white hover:text-noite">
+            {perfil.email}
+          </a>
+        </div>
+        <ul className="grid content-start gap-3 md:justify-items-end">
+          <li><a className="hover:text-white" href={perfil.linkedin}>LinkedIn</a></li>
+          <li><a className="hover:text-white" href={perfil.github}>GitHub</a></li>
+          <li><a className="hover:text-white" href={perfil.curriculo}>Baixar currículo (PDF)</a></li>
+          <li><Link className="hover:text-white" href="/contribuicoes/">Contribuições</Link></li>
         </ul>
       </div>
+      <p className="mx-auto max-w-6xl px-5 pb-8 text-sm text-[#8d87ab] md:px-8">© 2026 {perfil.nome}. Feito com Next.js e publicado no GitHub Pages.</p>
     </footer>
   );
 }

@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { Barras } from "@/components/Barras";
 import { Calendario } from "@/components/Calendario";
-import { PaginaPerfil } from "@/components/Perfil";
 import { projeto } from "@/data/projetos";
 import { commitsPorMes, contribuicoes, maiorSequencia, projetosContrib } from "@/lib/contribuicoes";
 
@@ -33,61 +32,62 @@ export default function PaginaContribuicoes() {
     { valor: totais.commits, rotulo: "commits" },
     { valor: totais.prs, rotulo: "pull requests no estágio" },
     { valor: totais.diasAtivos, rotulo: "dias com commit" },
-    { valor: maiorSequencia(dias), rotulo: "dias seguidos (recorde)" },
+    { valor: maiorSequencia(dias), rotulo: "dias seguidos, meu recorde" },
   ];
 
   return (
-    <PaginaPerfil>
-      <h2 className="mb-2 text-base">
-        {totais.commits} commits desde jun. 2026
-        <span className="ml-2 text-sm font-normal text-suave">atualizado em {geradoEm.split("-").reverse().join("/")}</span>
-      </h2>
-      <div className="rounded-md border border-borda p-4">
-        <Calendario dias={dias} de="2026-06-01" ate={geradoEm} />
-      </div>
+    <div className="mx-auto max-w-6xl px-5 pt-12 md:px-8">
+      <h1 className="titulo text-6xl md:text-8xl">Contribuições</h1>
+      <p className="mt-6 max-w-2xl text-xl text-suave">
+        Tudo o que eu commitei desde junho de 2026, no estágio e nos meus projetos. Atualizado em {geradoEm.split("-").reverse().join("/")}.
+      </p>
 
-      <dl className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+      <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
         {numeros.map((n) => (
-          <div key={n.rotulo} className="flex flex-col rounded-md border border-borda px-4 py-3">
-            <dt className="text-xs text-suave">{n.rotulo}</dt>
-            <dd className="order-first text-2xl font-semibold">{n.valor}</dd>
+          <div key={n.rotulo} className="flex flex-col border-t-2 border-tinta pt-3">
+            <dt className="text-sm text-suave">{n.rotulo}</dt>
+            <dd className="titulo order-first text-5xl md:text-6xl">{n.valor}</dd>
           </div>
         ))}
       </dl>
 
-      <div className="mt-6 grid gap-4 lg:grid-cols-2">
-        <section className="rounded-md border border-borda p-4">
-          <h3 className="mb-4 text-sm font-semibold">Commits por mês</h3>
-          <Barras valores={commitsPorMes()} unidade="Commits" />
+      <div className="mt-12 rounded-[28px] bg-white p-6 md:p-8">
+        <Calendario dias={dias} de="2026-06-01" ate={geradoEm} />
+      </div>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <section className="rounded-[28px] bg-white p-6 md:p-8">
+          <h2 className="font-semibold">Commits por mês</h2>
+          <div className="mt-6"><Barras valores={commitsPorMes()} unidade="Commits" /></div>
         </section>
-        <section className="rounded-md border border-borda p-4">
-          <h3 className="mb-4 text-sm font-semibold">Pull requests por mês (estágio)</h3>
-          <Barras valores={prsPorMes} cor="#4493f8" unidade="Pull requests" />
+        <section className="rounded-[28px] bg-white p-6 md:p-8">
+          <h2 className="font-semibold">Pull requests por mês no estágio</h2>
+          <div className="mt-6"><Barras valores={prsPorMes} cor="#9d85ee" unidade="Pull requests" /></div>
         </section>
       </div>
 
-      <section className="mt-6">
-        <h3 className="mb-2 text-base font-semibold">Por projeto</h3>
-        <ul className="divide-y divide-borda rounded-md border border-borda">
+      <section className="pt-20">
+        <h2 className="titulo text-4xl">Por projeto</h2>
+        <ul className="mt-8">
           {lista.map((l) => (
-            <li key={l.id} className="px-4 py-3">
+            <li key={l.id} className="grid gap-3 border-t border-linha py-5 md:grid-cols-[1fr_1.4fr] md:items-center md:gap-10">
               <div className="flex items-baseline justify-between gap-3">
-                {l.href ? <Link href={l.href} className="font-semibold text-link hover:underline">{l.nome}</Link> : <span className="font-semibold">{l.nome}</span>}
-                <span className="text-xs text-suave">
-                  {l.commits > 0 && `${l.commits} commits`}{l.commits > 0 && l.prs > 0 && " · "}{l.prs > 0 && `${l.prs} PRs`}
+                {l.href ? <Link href={l.href} className="text-lg font-semibold hover:text-violeta">{l.nome}</Link> : <span className="text-lg font-semibold">{l.nome}</span>}
+                <span className="text-sm whitespace-nowrap text-suave">
+                  {l.commits > 0 && `${l.commits} commits`}{l.commits > 0 && l.prs > 0 && ", "}{l.prs > 0 && `${l.prs} PRs`}
                 </span>
               </div>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-superficie-2">
-                <div className="h-full rounded-full bg-verde-claro" style={{ width: `${((l.commits + l.prs) / maxTotal) * 100}%` }} />
+              <div className="h-3 overflow-hidden rounded-full bg-papel-2">
+                <div className="h-full rounded-full bg-violeta" style={{ width: `${((l.commits + l.prs) / maxTotal) * 100}%` }} />
               </div>
             </li>
           ))}
         </ul>
       </section>
 
-      <p className="mt-6 text-xs leading-relaxed text-suave">
+      <p className="mt-10 max-w-2xl text-sm leading-relaxed text-suave">
         Os números vêm de um script que lê o Git dos meus repositórios, o GitHub e os pull requests do Azure DevOps. Ele guarda só contagens por dia e por projeto: nenhuma mensagem de commit, título de PR ou código da empresa sai do meu computador.
       </p>
-    </PaginaPerfil>
+    </div>
   );
 }

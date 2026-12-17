@@ -1,0 +1,28 @@
+import Link from "next/link";
+import type { Projeto } from "@/data/projetos";
+import { tecnologia } from "@/data/stack";
+import { IconeTec } from "./IconeTec";
+
+/** Projeto como uma linha larga e clicável, com o nome grande e a stack em ícones. */
+export function LinhaProjeto({ p }: { p: Projeto }) {
+  return (
+    <li className="border-t border-linha">
+      <Link href={`/projetos/${p.slug}/`} className="group grid gap-4 py-8 md:grid-cols-[1fr_1.3fr] md:gap-10">
+        <div>
+          <p className="text-sm text-suave">{p.tipo}</p>
+          <h3 className="titulo mt-2 text-4xl break-words transition-colors group-hover:text-violeta md:text-5xl">{p.nome}</h3>
+        </div>
+        <div className="md:pt-7">
+          <p className="max-w-xl text-lg">{p.resumo}</p>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            {p.stack.slice(0, 6).map((s) => {
+              const t = tecnologia(s);
+              return t ? <span key={s} title={t.nome}><IconeTec tec={t} tamanho={30} /></span> : null;
+            })}
+            <span className="ml-2 text-sm font-medium text-violeta underline-offset-4 group-hover:underline">Ver o projeto</span>
+          </div>
+        </div>
+      </Link>
+    </li>
+  );
+}

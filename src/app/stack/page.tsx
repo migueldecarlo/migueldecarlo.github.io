@@ -1,30 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IconeTec } from "@/components/IconeTec";
-import { PaginaPerfil } from "@/components/Perfil";
 import { categorias, stack } from "@/data/stack";
 
 export const metadata: Metadata = { title: "Stack" };
 
 export default function PaginaStack() {
   return (
-    <PaginaPerfil>
-      <p className="border-b border-borda pb-4 text-suave">
-        Cada tecnologia tem uma página explicando o que ela é, como eu uso no dia a dia e em quais projetos. Só entra aqui o que eu uso de verdade.
+    <div className="mx-auto max-w-6xl px-5 pt-12 md:px-8">
+      <h1 className="titulo text-6xl md:text-8xl">Stack</h1>
+      <p className="mt-6 max-w-2xl text-xl text-suave">
+        Só entra aqui o que eu uso de verdade. Cada tecnologia tem uma página explicando o que ela é, como eu uso e em quais projetos.
       </p>
-      <div className="mt-6 space-y-8">
+      <div className="mt-14 space-y-16">
         {categorias.map((c) => (
-          <section key={c}>
-            <h2 className="mb-3 text-base font-semibold">{c}</h2>
-            <ul className="grid gap-4 sm:grid-cols-2">
+          <section key={c} className="grid gap-6 border-t border-linha pt-8 md:grid-cols-[220px_1fr]">
+            <h2 className="titulo text-3xl">{c}</h2>
+            <ul className="grid gap-3 sm:grid-cols-2">
               {stack.filter((t) => t.categoria === c).map((t) => (
                 <li key={t.slug}>
-                  <Link href={`/stack/${t.slug}/`} className="group flex h-full gap-4 rounded-md border border-borda p-4 hover:border-[#656c76]">
+                  <Link href={`/stack/${t.slug}/`} className="group flex h-full gap-4 rounded-2xl bg-white p-5 ring-1 ring-transparent hover:ring-violeta">
                     <IconeTec tec={t} tamanho={48} />
                     <div className="min-w-0">
-                      <p className="font-semibold text-link group-hover:underline">{t.nome}</p>
-                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-suave">{t.oQueE}</p>
-                      <p className="mt-2 text-xs text-suave">desde {t.desde}</p>
+                      <p className="text-lg font-semibold group-hover:text-violeta">{t.nome}</p>
+                      <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-suave">{t.oQueE}</p>
                     </div>
                   </Link>
                 </li>
@@ -33,6 +32,6 @@ export default function PaginaStack() {
           </section>
         ))}
       </div>
-    </PaginaPerfil>
+    </div>
   );
 }

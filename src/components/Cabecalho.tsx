@@ -1,28 +1,28 @@
 import Link from "next/link";
 import { perfil } from "@/data/perfil";
-import { projetos } from "@/data/projetos";
-import { stack } from "@/data/stack";
-import { Abas } from "./Abas";
-import { IcoDownload } from "./Icones";
+
+const links = [
+  { href: "/projetos/", rotulo: "Projetos" },
+  { href: "/stack/", rotulo: "Stack" },
+  { href: "/contribuicoes/", rotulo: "Contribuições" },
+];
 
 export function Cabecalho() {
   return (
-    <header className="border-b border-borda bg-topo">
-      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-4 md:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-3 text-sm font-semibold">
-          <span className="grid h-8 w-8 place-items-center rounded-full border border-borda font-mono text-xs text-texto">~/</span>
-          {perfil.usuario}
-        </Link>
-        <a
-          href={perfil.curriculo}
-          className="flex items-center gap-2 rounded-md border border-borda bg-superficie-2 px-3 py-1.5 text-sm font-medium hover:bg-[#262c36]"
-        >
-          <IcoDownload className="text-suave" /> Currículo
+    <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-5 md:px-8">
+      <Link href="/" className="titulo text-2xl">
+        Miguel<span className="text-violeta">.</span>
+      </Link>
+      <nav aria-label="Principal" className="flex items-center gap-1 text-[15px] sm:gap-2">
+        {links.map((l) => (
+          <Link key={l.href} href={l.href} className="hidden rounded-full px-3 py-1.5 text-suave hover:bg-papel-2 hover:text-tinta sm:block">
+            {l.rotulo}
+          </Link>
+        ))}
+        <a href={perfil.curriculo} className="rounded-full bg-tinta px-4 py-1.5 font-medium text-papel hover:bg-violeta">
+          Currículo
         </a>
-      </div>
-      <div className="mx-auto max-w-[1280px] px-4 pb-2 md:px-6 lg:px-8">
-        <Abas projetos={projetos.length} tecnologias={stack.length} />
-      </div>
+      </nav>
     </header>
   );
 }
