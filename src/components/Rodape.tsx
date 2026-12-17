@@ -16,6 +16,7 @@ export function Rodape() {
           <li><a className="hover:text-white" href={perfil.linkedin}>LinkedIn</a></li>
           <li><a className="hover:text-white" href={perfil.github}>GitHub</a></li>
           <li><a className="hover:text-white" href={perfil.curriculo}>Baixar currículo (PDF)</a></li>
+          <li><a className="hover:text-white" href="/miguel-de-carlo-gomes-cv-en.pdf" hrefLang="en">Resume in English (PDF)</a></li>
           <li><Link className="hover:text-white" href="/contribuicoes/">Contribuições</Link></li>
         </ul>
       </div>

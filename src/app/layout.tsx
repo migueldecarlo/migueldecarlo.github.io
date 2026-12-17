@@ -12,6 +12,15 @@ const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrai
 export const metadata: Metadata = {
   title: { default: `${perfil.nome}, ${perfil.cargo}`, template: `%s | ${perfil.nome}` },
   description: perfil.resumo,
+  metadataBase: new URL("https://migueldecarlogomes.github.io"),
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: "/",
+    siteName: perfil.nome,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${perfil.nome}, ${perfil.cargo}` }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
