@@ -152,12 +152,12 @@ if (destino) {
 
   // Títulos das seções
   for (const [nome, rotulo] of [["stack", "Stack"], ["projetos", "Projetos"], ["contribuicoes", "Contribuições"], ["agora", "Agora"]]) {
-    const W = 840, H = 64;
+    const W = 840, H = 46;
     const fim = 22 + largura(fonte.titulo, rotulo, 32, -0.03);
     const corpo =
-      `<rect x="2" y="22" width="12" height="12" rx="3" fill="${C.botao}"/>` +
-      texto(fonte.titulo, rotulo, 24, 40, 32, C.texto, { espaco: -0.03 }) +
-      `<line x1="${r(fim + 20)}" y1="29" x2="${W - 2}" y2="29" stroke="${C.linha}" stroke-width="1.5"/>`;
+      `<rect x="2" y="15" width="12" height="12" rx="3" fill="${C.botao}"/>` +
+      texto(fonte.titulo, rotulo, 24, 33, 32, C.texto, { espaco: -0.03 }) +
+      `<line x1="${r(fim + 20)}" y1="22" x2="${W - 2}" y2="22" stroke="${C.linha}" stroke-width="1.5"/>`;
     salvar(`titulos/${nome}.svg`, svg(W, H, corpo, rotulo));
   }
 
