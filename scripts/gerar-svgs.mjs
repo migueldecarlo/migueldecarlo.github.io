@@ -35,9 +35,10 @@ const dados = JSON.parse(readFileSync(join(raiz, "src/data/contribuicoes.json"),
   const inicio = new Date(`${DESDE}T00:00:00Z`);
   inicio.setUTCDate(inicio.getUTCDate() - inicio.getUTCDay());
   const fim = new Date(`${hoje}T00:00:00Z`);
-  const ESQ = 64, TOPO = 104, W = 840;
+  const TOPO = 104, W = 840;
   const nCols = Math.ceil((fim - inicio) / 864e5 / 7) + 1;
-  const PASSO = Math.min(26, Math.floor((W - ESQ - 28) / nCols)), GAP = 4, CEL = PASSO - GAP;
+  const PASSO = Math.min(26, Math.floor((W - 92) / nCols)), GAP = 4, CEL = PASSO - GAP;
+  const ESQ = Math.round(64 + (W - 92 - nCols * PASSO) / 2);
 
   let celulas = "", rotulos = "", col = 0, mesAnterior = -1;
   for (const d = new Date(inicio); d <= fim; col++) {
@@ -54,7 +55,7 @@ const dados = JSON.parse(readFileSync(join(raiz, "src/data/contribuicoes.json"),
     }
   }
   const H = TOPO + 7 * PASSO + 52;
-  const dia = (t, lin) => texto(fonte.texto, t, 28, TOPO + lin * PASSO + CEL / 2 + 4, 12, C.suave);
+  const dia = (t, lin) => texto(fonte.texto, t, ESQ - 36, TOPO + lin * PASSO + CEL / 2 + 4, 12, C.suave);
   let legenda = texto(fonte.texto, "menos", W - 32 - 5 * 17 - 8, H - 24, 12, C.suave, { ancora: "end" });
   CORES.forEach((c, i) => (legenda += `<rect x="${W - 32 - (5 - i) * 17}" y="${H - 35}" width="13" height="13" rx="3" fill="${c}"/>`));
   legenda += texto(fonte.texto, "mais", W - 28, H - 24, 12, C.suave);
