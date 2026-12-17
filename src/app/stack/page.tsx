@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IconeTec } from "@/components/IconeTec";
-import { categorias, stack } from "@/data/stack";
+import { ancoraCategoria, categorias, stack } from "@/data/stack";
 
 export const metadata: Metadata = { title: "Stack" };
 
@@ -14,7 +14,7 @@ export default function PaginaStack() {
       </p>
       <div className="mt-14 space-y-16">
         {categorias.map((c) => (
-          <section key={c} className="grid gap-6 border-t border-linha pt-8 md:grid-cols-[220px_1fr]">
+          <section key={c} id={ancoraCategoria(c)} className="scroll-mt-24 grid gap-6 border-t border-linha pt-8 md:grid-cols-[220px_1fr]">
             <h2 className="titulo text-3xl">{c}</h2>
             <ul className="grid gap-3 sm:grid-cols-2">
               {stack.filter((t) => t.categoria === c).map((t) => (

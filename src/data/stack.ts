@@ -267,3 +267,7 @@ export const stack: Tecnologia[] = [
 export const categorias: Categoria[] = ["Back-end", "Banco de dados", "Front-end", "Ferramentas"];
 
 export const tecnologia = (slug: string) => stack.find((t) => t.slug === slug);
+
+/** Âncora de cada categoria na página /stack/ (ex.: "Banco de dados" → "banco-de-dados"), usada pelo README. */
+export const ancoraCategoria = (c: string) =>
+  c.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
