@@ -66,7 +66,7 @@ export const projetos: Projeto[] = [
     problema:
       "O RH precisa saber quem está em qual equipe, quem lidera quem, quem entrou e quem saiu, e acompanhar indicadores como o turnover. O MoveOn junta tudo isso num lugar só.",
     solucao: [
-      "Entrego funcionalidades de ponta a ponta, da API até a tela. Desde agosto de 2026 foram 114 commits e 155 pull requests só no MoveOn.",
+      "Entrego funcionalidades de ponta a ponta, da API até a tela, com code review em cada pull request. Os números de commits e PRs ficam no quadro “Minhas contribuições”, sempre atualizados.",
     ],
     areas: [
       {
