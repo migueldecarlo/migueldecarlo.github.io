@@ -12,7 +12,7 @@ function BarraLateral() {
     { icone: <IcoLink />, conteudo: <a className="hover:text-link hover:underline" href={perfil.github}>github.com/{perfil.usuario}</a> },
   ];
   return (
-    <aside className="md:-mt-8">
+    <aside>
       <div className="flex items-center gap-4 md:block">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -20,7 +20,7 @@ function BarraLateral() {
           alt={`Foto de ${perfil.nome}`}
           width={296}
           height={296}
-          className="relative z-10 h-20 w-20 rounded-full border border-borda md:h-auto md:w-full"
+          className="h-20 w-20 rounded-full border border-borda md:h-auto md:w-full md:max-w-[220px] lg:max-w-[240px]"
         />
         <div className="md:mt-4">
           <h1 className="text-2xl leading-tight font-semibold">{perfil.nome}</h1>
