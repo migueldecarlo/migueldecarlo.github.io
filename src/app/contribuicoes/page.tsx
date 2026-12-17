@@ -15,14 +15,14 @@ export default function PaginaContribuicoes() {
   // Projetos sem página própria (exercícios e projetos de estudo do GitHub) viram uma linha só.
   const agrupado: Record<string, { commits: number; prs: number }> = {};
   for (const [id, c] of Object.entries(projetosContrib)) {
-    const chave = projeto(id === "publicar-azure-skill" ? "publicar-azure" : id) || NOMES[id] ? id : "estudos";
+    const chave = projeto(id) || NOMES[id] ? id : "estudos";
     agrupado[chave] ??= { commits: 0, prs: 0 };
     agrupado[chave].commits += c.commits;
     agrupado[chave].prs += c.prs;
   }
   const lista = Object.entries(agrupado)
     .map(([id, c]) => {
-      const p = projeto(id === "publicar-azure-skill" ? "publicar-azure" : id);
+      const p = projeto(id);
       const nome = p?.nome ?? NOMES[id] ?? "Projetos de estudo (GitHub)";
       return { id, nome, href: p ? `/projetos/${p.slug}` : undefined, cor: p?.cor ?? "#71717a", ...c };
     })

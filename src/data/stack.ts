@@ -203,9 +203,8 @@ export const stack: Tecnologia[] = [
     comoUso: [
       "Acompanho as sprints em Scrum pelo Boards e vinculo cada entrega a uma task.",
       "Já concluí mais de 200 pull requests, com code review e fluxo develop → main.",
-      "Criei uma skill open source que automatiza a publicação no Azure DevOps (branch, commit, task e PR).",
     ],
-    projetos: ["moveon", "publicar-azure"],
+    projetos: ["moveon"],
   },
   {
     slug: "git",
@@ -220,7 +219,7 @@ export const stack: Tecnologia[] = [
       "Uso o fluxo develop → main no estágio e no Bardie.",
       "Sigo um padrão de mensagens de commit por tipo e camada, como FEAT[BE] e FIX[FE].",
     ],
-    projetos: ["moveon", "bardie", "publicar-azure"],
+    projetos: ["moveon", "bardie"],
   },
   {
     slug: "github-actions",
@@ -248,9 +247,9 @@ export const stack: Tecnologia[] = [
       "Claude Code é um agente de IA para programação que trabalha direto no terminal e no repositório: lê o código, propõe mudanças e roda comandos.",
     comoUso: [
       "Uso como par de programação e como professor: no Bardie, cada mudança vem com a explicação de como funciona, o conceito por trás e o porquê da escolha.",
-      "Criei skills próprias, como a publicar-azure, que automatiza meu fluxo de PR no Azure DevOps.",
+      "Crio skills próprias para automatizar tarefas repetidas do meu fluxo de trabalho.",
     ],
-    projetos: ["publicar-azure", "bardie"],
+    projetos: ["bardie"],
   },
   {
     slug: "rider",

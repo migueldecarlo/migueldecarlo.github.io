@@ -72,28 +72,6 @@ export const projetos: Projeto[] = [
     contribuicoes: "moveon",
   },
   {
-    slug: "publicar-azure",
-    nome: "publicar-azure",
-    tipo: "Open source · Agent Skill",
-    periodo: "dez. 2026",
-    cor: "#0078d4",
-    resumo: "Skill para agentes de IA que publica código no Azure DevOps de ponta a ponta com um pedido só.",
-    problema:
-      "Subir uma entrega no Azure DevOps tem muitos passos repetidos: branch, commit, push, task na sprint, pull request com revisores, work item e a mensagem para o time. É fácil esquecer um.",
-    solucao: [
-      "Você diz \"suba um PR\" e o agente revisa, cria a branch, o commit, a task e o pull request, e devolve a mensagem pronta para o chat do time.",
-      "Na primeira vez, lê o histórico do seu Azure DevOps, deduz o padrão do time e confirma com você.",
-      "Também faz o merge da develop para a main, sempre deixando a conclusão para o revisor.",
-    ],
-    destaquesTecnicos: [
-      "Funciona com Claude Code, GitHub Copilot, Cursor, Codex e outros agentes.",
-      "Não é presa a uma empresa: o padrão vem do histórico de cada time.",
-    ],
-    stack: ["azure-devops", "git", "claude-code"],
-    links: [{ rotulo: "Ver no GitHub", url: "https://github.com/migueldecarlogomes/publicar-azure-skill" }],
-    contribuicoes: "publicar-azure-skill",
-  },
-  {
     slug: "portfolio",
     nome: "Este portfólio",
     tipo: "Projeto pessoal · site",
