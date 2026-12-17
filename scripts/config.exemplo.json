@@ -1,0 +1,15 @@
+{
+  "autor": "miguel",
+  "githubUsuario": "migueldecarlogomes",
+  "azure": {
+    "org": "https://dev.azure.com/SUA-ORGANIZACAO",
+    "email": "seu-email@empresa.com.br",
+    "projetos": ["Projeto 1", "Projeto 2"],
+    "reposQueContamComoMoveOn": ["MoveOn-API", "MoveOn-UI"]
+  },
+  "reposLocais": [
+    { "projeto": "moveon", "caminho": "C:/Users/voce/Documents/MoveOn/MoveOn-API" },
+    { "projeto": "bardie", "caminho": "C:/Users/voce/Documents/Bardie/Bardie" }
+  ],
+  "ignorarNoGithub": ["migueldecarlogomes", "teste-de-mesa1", "teste-de-mesa2", "teste-de-mesa3", "Bardie", "publicar-azure-skill"]
+}

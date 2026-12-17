@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfólio — Miguel de Carlo Gomes
 
-## Getting Started
+Site: **https://migueldecarlogomes.github.io**
 
-First, run the development server:
+Portfólio ligado ao [README do meu perfil do GitHub](https://github.com/migueldecarlogomes): cada badge de tecnologia de lá abre a página dela aqui, com o que ela é, como eu uso e em quais projetos.
+
+## Páginas
+
+| Rota | O que tem |
+|---|---|
+| `/` | Quem eu sou, o que faço hoje, projetos, stack e calendário de contribuições |
+| `/stack/<tecnologia>/` | O que é a tecnologia, como eu uso e onde usei |
+| `/projetos/<projeto>/` | Problema, o que eu construí, decisões técnicas e contribuições |
+| `/contribuicoes/` | Commits por dia, PRs por mês e contribuições por projeto |
+
+## Stack
+
+Next.js 16 (exportação estática), React 19, TypeScript e Tailwind CSS 4. Publicado no GitHub Pages pelo workflow `.github/workflows/deploy.yml` a cada push na `main`.
+
+## Rodando
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # gera o site estático em out/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Onde mudar o conteúdo
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/data/perfil.ts` — nome, cargo, resumo, links e experiência
+- `src/data/stack.ts` — tecnologias (o `slug` de cada uma é usado nos links do README do perfil)
+- `src/data/projetos.ts` — projetos
+- `public/miguel-de-carlo-gomes-cv.pdf` — currículo
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Atualizando as contribuições
 
-## Learn More
+```bash
+cp scripts/config.exemplo.json scripts/config.local.json   # preencha uma vez
+node scripts/gerar-contribuicoes.mjs
+```
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+O script lê o Git dos repositórios locais, os repositórios públicos do GitHub (`gh`) e os pull requests do Azure DevOps (`az`), e grava em `src/data/contribuicoes.json` **só contagens por dia e por projeto**. Nenhuma mensagem de commit, título de PR ou código vai para o repositório. O `config.local.json` fica fora do Git.
