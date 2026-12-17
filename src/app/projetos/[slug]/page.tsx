@@ -25,7 +25,7 @@ export default async function PaginaProjeto({ params }: Props) {
   const ficha = [
     { rotulo: "Tipo", valor: p.tipo },
     { rotulo: "Período", valor: p.periodo },
-    { rotulo: "Código", valor: p.visibilidade === "Público" ? "Aberto" : p.visibilidade === "Privado" ? "Privado, vai ser aberto" : "Interno da empresa" },
+    { rotulo: "Código", valor: p.visibilidade === "Público" ? "Aberto" : p.visibilidade === "Privado" ? "Privado, com demonstrativo público" : "Interno da empresa" },
   ];
 
   return (

@@ -11,5 +11,5 @@
     { "projeto": "moveon", "caminho": "C:/Users/voce/Documents/MoveOn/MoveOn-API" },
     { "projeto": "bardie", "caminho": "C:/Users/voce/Documents/Bardie/Bardie" }
   ],
-  "ignorarNoGithub": ["migueldecarlogomes", "teste-de-mesa1", "teste-de-mesa2", "teste-de-mesa3", "Bardie", "publicar-azure-skill"]
+  "ignorarNoGithub": ["migueldecarlogomes", "teste-de-mesa1", "teste-de-mesa2", "teste-de-mesa3", "Bardie", "Bardie-App", "publicar-azure-skill"]
 }

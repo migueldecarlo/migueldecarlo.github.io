@@ -44,8 +44,12 @@ export const projetos: Projeto[] = [
       "Integração contínua no GitHub Actions e dois ambientes (produção e testes), cada um com seu banco.",
     ],
     stack: ["nodejs", "typescript", "postgresql", "react-native", "github-actions", "git", "claude-code"],
-    links: [{ rotulo: "Abrir o app", url: "https://bardie-mu.vercel.app" }],
-    observacao: "Testado com 6 pessoas. O código ainda é privado e vai ser aberto em breve. Desenvolvido com o Claude Code como par de programação.",
+    links: [
+      { rotulo: "Abrir o app", url: "https://bardie-mu.vercel.app" },
+      { rotulo: "Repositório demonstrativo", url: "https://github.com/migueldecarlogomes/Bardie" },
+    ],
+    observacao:
+      "Testado com 6 pessoas. O código é privado: a estrutura real do projeto, com as pastas, os nomes dos arquivos e a arquitetura, está no repositório demonstrativo. Desenvolvido com o Claude Code como par de programação.",
     contribuicoes: "bardie",
   },
   {
