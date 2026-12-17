@@ -127,6 +127,58 @@ export const projetos: Projeto[] = [
     contribuicoes: "moveon",
   },
   {
+    slug: "snackpay",
+    nome: "SnackPay",
+    logo: "/projetos/snackpay.png",
+    visibilidade: "Interno",
+    tipo: "Estágio no BNE · sistema interno · em equipe",
+    periodo: "jul. 2026 – out. 2026",
+    resumo: "Lanchonete de autoatendimento dos colaboradores do BNE: compra de salgados, doces e bebidas com Pix, reconhecimento facial num tablet e controle de estoque.",
+    topicos: ["csharp", "dotnet", "aspnet-core", "entity-framework", "sql-server", "nextjs"],
+    problema:
+      "Os colaboradores compram lanches dentro da empresa, e alguém precisava saber quem comprou, receber o pagamento e cuidar do estoque. No SnackPay a pessoa se identifica, escolhe o lanche e paga por Pix, e o administrador acompanha estoque, usuários e extrato.",
+    solucao: [
+      "Projeto feito em equipe na Escola de TI BNE. Eu trabalhei na API e na tela, principalmente no login, no reconhecimento facial e no fluxo de compra.",
+    ],
+    areas: [
+      {
+        titulo: "Login e reconhecimento facial",
+        itens: [
+          "Integração do login e do cadastro da biometria facial com o sistema de login central da empresa, com migração segura dos usuários que já existiam.",
+          "Criação automática do usuário no primeiro acesso e recuperação de senha sincronizada com o login central.",
+          "Aviso para cadastrar o rosto, menu que muda conforme o perfil da pessoa e ajuste da precisão do reconhecimento facial.",
+        ],
+      },
+      {
+        titulo: "Compras e Pix",
+        itens: [
+          "Fluxo de compra unificado na tela, sempre ligado ao usuário que está logado.",
+          "Correções na compra por Pix: chave estrangeira ao iniciar a compra e a sincronização do usuário tirada de dentro da transação, para o SQL Server não abortar a compra.",
+          "Compras e extrato sincronizados com os novos IDs de usuário e com as contas antigas, pelo e-mail.",
+          "Mensagens de erro tratadas com segurança no carrinho.",
+        ],
+      },
+      {
+        titulo: "Tablet e publicação",
+        itens: [
+          "Tela do tablet de autoatendimento.",
+          "Configuração por variáveis de ambiente da API e do Pix, e endereço da API descoberto pelo domínio.",
+          "Ajustes na publicação em Kubernetes (AKS), logoff e remoção do login com Google.",
+        ],
+      },
+    ],
+    destaquesTecnicos: [
+      "API em ASP.NET Core 8 com Entity Framework Core e SQL Server; tela em Next.js com React Query, React Hook Form e Zod.",
+      "Reconhecimento facial no navegador, com o cadastro da biometria guardado pela API.",
+      "Cuidado com transações no banco: o que não faz parte da compra fica fora da transação.",
+      "Trabalho em equipe com code review em cada pull request no Azure DevOps e publicação em contêiner no Kubernetes.",
+    ],
+    stack: ["csharp", "dotnet", "aspnet-core", "entity-framework", "sql-server", "nextjs", "react", "typescript", "azure-devops"],
+    links: [],
+    observacao: "Sistema interno feito em equipe na Escola de TI BNE: o código e as telas não são públicos. Aqui estão só as funcionalidades e a minha parte.",
+    contribuicoes: "snackpay",
+  },
+  {
     slug: "portfolio",
     nome: "migueldecarlogomes.github.io",
     logo: "/projetos/portfolio.svg",

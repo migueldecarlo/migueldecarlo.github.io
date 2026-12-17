@@ -204,6 +204,13 @@ if (destino) {
     descricao: "Gestão de pessoas: organograma, importação em lote, turnover e readmissão, da API até a tela.",
     techs: [["C#", "#a179dc"], ["ASP.NET Core", "#7b61ff"], ["SQL Server", "#cc2927"]],
   });
+  cartao("snackpay", {
+    logo: "projetos/snackpay.png",
+    tipo: "Estágio no BNE · em equipe",
+    titulo: "SnackPay",
+    descricao: "Lanchonete de autoatendimento: compra com Pix e reconhecimento facial num tablet.",
+    techs: [["C#", "#a179dc"], ["ASP.NET Core", "#7b61ff"], ["Next.js", "#e6e6e6"]],
+  });
 
   // "Agora", no formato da resposta de API do site
   {

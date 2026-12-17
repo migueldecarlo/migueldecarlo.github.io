@@ -5,7 +5,7 @@
     "org": "https://dev.azure.com/SUA-ORGANIZACAO",
     "email": "seu-email@empresa.com.br",
     "projetos": ["Projeto 1", "Projeto 2"],
-    "reposQueContamComoMoveOn": ["MoveOn-API", "MoveOn-UI"]
+    "reposPorProjeto": { "moveon": ["MoveOn-API", "MoveOn-UI"], "snackpay": ["SnackPay", "SnackPay.UI"] }
   },
   "reposLocais": [
     { "projeto": "moveon", "caminho": "C:/Users/voce/Documents/MoveOn/MoveOn-API" },
