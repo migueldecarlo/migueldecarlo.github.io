@@ -60,7 +60,7 @@ export const projetos: Projeto[] = [
     logo: "/projetos/moveon.png",
     visibilidade: "Interno",
     tipo: "Estágio no BNE · sistema interno",
-    periodo: "ago. 2026 – atual",
+    periodo: "jun. 2026 – atual",
     resumo: "Plataforma interna de gestão de pessoas do BNE: colaboradores, equipes, organograma e indicadores de RH.",
     topicos: ["csharp", "dotnet", "aspnet-core", "entity-framework", "sql-server", "nextjs"],
     problema:
