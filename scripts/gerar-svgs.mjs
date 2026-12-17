@@ -130,29 +130,34 @@ if (destino) {
   }
 
   // Cartões de projeto
-  const cartao = (nome, { tipo, titulo, descricao, techs }) => {
-    const W = 412, H = 200;
+  const cartao = (nome, { logo, tipo, titulo, descricao, techs }) => {
+    const img = readFileSync(join(raiz, "public", logo)).toString("base64");
+    const W = 412, H = 206;
     const linhas = quebrar(fonte.texto, descricao, 15, W - 56).slice(0, 2);
     let x = 28, chips = "";
     for (const [t, cor] of techs) {
-      chips += `<circle cx="${r(x + 5)}" cy="167" r="5" fill="${cor}"/>` + texto(fonte.textoMedio, t, x + 15, 172, 13, C.suave);
+      chips += `<circle cx="${r(x + 5)}" cy="175" r="5" fill="${cor}"/>` + texto(fonte.textoMedio, t, x + 15, 180, 13, C.suave);
       x += 15 + largura(fonte.textoMedio, t, 13) + 18;
     }
     const corpo =
       `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="20" fill="${C.cartao}" stroke="${C.linha}"/>` +
-      texto(fonte.textoMedio, tipo, 28, 40, 13, C.violeta) +
-      texto(fonte.titulo, titulo, 27, 78, 32, C.texto, { espaco: -0.03 }) +
-      linhas.map((l, i) => texto(fonte.texto, l, 28, 112 + i * 21, 15, "#cfcae6")).join("") +
+      `<clipPath id="l${nome}"><rect x="28" y="28" width="56" height="56" rx="14"/></clipPath>` +
+      `<image href="data:image/png;base64,${img}" x="28" y="28" width="56" height="56" clip-path="url(#l${nome})"/>` +
+      texto(fonte.textoMedio, tipo, 100, 48, 13, C.violeta) +
+      texto(fonte.titulo, titulo, 99, 80, 30, C.texto, { espaco: -0.03 }) +
+      linhas.map((l, i) => texto(fonte.texto, l, 28, 120 + i * 21, 15, "#cfcae6")).join("") +
       chips;
     salvar(`projetos/${nome}.svg`, svg(W, H, corpo, `${titulo}: ${descricao}`));
   };
   cartao("bardie", {
+    logo: "projetos/bardie.png",
     tipo: "Projeto pessoal",
     titulo: "Bardie",
     descricao: "Jogo de rolê: check-in num bar de verdade, partida da noite e pontos pelo que você faz lá.",
     techs: [["Node.js", "#5fa04e"], ["TypeScript", "#3178c6"], ["PostgreSQL", "#4169e1"]],
   });
   cartao("moveon", {
+    logo: "projetos/moveon.png",
     tipo: "Estágio no BNE",
     titulo: "MoveOn",
     descricao: "Gestão de pessoas: organograma, importação em lote, turnover e readmissão, da API até a tela.",

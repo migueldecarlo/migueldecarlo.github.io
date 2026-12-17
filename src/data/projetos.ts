@@ -3,6 +3,7 @@
 export type Projeto = {
   slug: string;
   nome: string;
+  logo: string; // em public/projetos
   visibilidade: "Público" | "Privado" | "Interno";
   tipo: string;
   periodo: string;
@@ -22,6 +23,7 @@ export const projetos: Projeto[] = [
   {
     slug: "bardie",
     nome: "Bardie",
+    logo: "/projetos/bardie.png",
     visibilidade: "Privado",
     tipo: "Projeto pessoal · app",
     periodo: "dez. 2026 – atual",
@@ -49,6 +51,7 @@ export const projetos: Projeto[] = [
   {
     slug: "moveon",
     nome: "MoveOn",
+    logo: "/projetos/moveon.png",
     visibilidade: "Interno",
     tipo: "Estágio no BNE · sistema interno",
     periodo: "ago. 2026 – atual",
@@ -120,6 +123,7 @@ export const projetos: Projeto[] = [
   {
     slug: "portfolio",
     nome: "migueldecarlogomes.github.io",
+    logo: "/projetos/portfolio.svg",
     visibilidade: "Público",
     tipo: "Projeto pessoal · site",
     periodo: "dez. 2026",

@@ -8,9 +8,13 @@ export function LinhaProjeto({ p }: { p: Projeto }) {
   return (
     <li className="border-t border-linha">
       <Link href={`/projetos/${p.slug}/`} className="group grid gap-4 py-8 md:grid-cols-[1fr_1.3fr] md:gap-10">
-        <div>
-          <p className="text-sm text-suave">{p.tipo}</p>
-          <h3 className="titulo mt-2 text-4xl break-words transition-colors group-hover:text-violeta md:text-5xl">{p.nome}</h3>
+        <div className="flex items-start gap-5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={p.logo} alt="" width={64} height={64} className="mt-1 h-14 w-14 shrink-0 rounded-2xl md:h-16 md:w-16" />
+          <div className="min-w-0">
+            <p className="text-sm text-suave">{p.tipo}</p>
+            <h3 className="titulo mt-2 text-4xl break-words transition-colors group-hover:text-violeta md:text-5xl">{p.nome}</h3>
+          </div>
         </div>
         <div className="md:pt-7">
           <p className="max-w-xl text-lg">{p.resumo}</p>

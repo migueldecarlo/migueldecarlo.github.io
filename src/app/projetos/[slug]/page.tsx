@@ -31,7 +31,11 @@ export default async function PaginaProjeto({ params }: Props) {
   return (
     <div className="mx-auto max-w-6xl px-5 pt-10 md:px-8">
       <Link href="/projetos/" className="text-suave hover:text-violeta">Todos os projetos</Link>
-      <h1 className="titulo mt-6 text-[clamp(2.6rem,8vw,6.5rem)] break-words">{p.nome}</h1>
+      <div className="mt-6 flex flex-wrap items-center gap-6">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={p.logo} alt={`Logo do ${p.nome}`} width={96} height={96} className="h-20 w-20 rounded-3xl md:h-24 md:w-24" />
+        <h1 className="titulo min-w-0 text-[clamp(2.6rem,8vw,6.5rem)] break-words">{p.nome}</h1>
+      </div>
       <p className="mt-6 max-w-3xl text-2xl leading-snug">{p.resumo}</p>
 
       <dl className="mt-10 grid gap-6 border-y border-linha py-6 sm:grid-cols-3">
