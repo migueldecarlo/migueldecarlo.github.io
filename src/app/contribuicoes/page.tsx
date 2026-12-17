@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Barras } from "@/components/Barras";
 import { Calendario } from "@/components/Calendario";
@@ -51,18 +51,18 @@ export default function PaginaContribuicoes() {
         ))}
       </dl>
 
-      <div className="mt-12 rounded-[28px] bg-white p-6 md:p-8">
+      <div className="mt-12 rounded-[28px] bg-cartao p-6 md:p-8">
         <Calendario dias={dias} de="2026-06-01" ate={geradoEm} />
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <section className="rounded-[28px] bg-white p-6 md:p-8">
+        <section className="rounded-[28px] bg-cartao p-6 md:p-8">
           <h2 className="font-semibold">Commits por mês</h2>
           <div className="mt-6"><Barras valores={commitsPorMes()} unidade="Commits" /></div>
         </section>
-        <section className="rounded-[28px] bg-white p-6 md:p-8">
+        <section className="rounded-[28px] bg-cartao p-6 md:p-8">
           <h2 className="font-semibold">Pull requests por mês no estágio</h2>
-          <div className="mt-6"><Barras valores={prsPorMes} cor="#9d85ee" unidade="Pull requests" /></div>
+          <div className="mt-6"><Barras valores={prsPorMes} cor="#b3a0ff" unidade="Pull requests" /></div>
         </section>
       </div>
 
@@ -78,7 +78,7 @@ export default function PaginaContribuicoes() {
                 </span>
               </div>
               <div className="h-3 overflow-hidden rounded-full bg-papel-2">
-                <div className="h-full rounded-full bg-violeta" style={{ width: `${((l.commits + l.prs) / maxTotal) * 100}%` }} />
+                <div className="h-full rounded-full bg-botao" style={{ width: `${((l.commits + l.prs) / maxTotal) * 100}%` }} />
               </div>
             </li>
           ))}

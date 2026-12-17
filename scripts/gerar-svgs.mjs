@@ -1,0 +1,193 @@
+// Gera as imagens SVG com a identidade do portfólio (tema escuro, Bricolage Grotesque + Instrument Sans):
+//   - public/contribuicoes.svg: calendário de commits, a partir de src/data/contribuicoes.json
+//   - as peças do README do perfil (banner, botões, títulos, cartões), se receber a pasta de destino:
+//       node scripts/gerar-svgs.mjs ../migueldecarlogomes/assets
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { fonte, largura, quebrar, texto } from "./texto-svg.mjs";
+
+const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
+const C = {
+  fundo: "#0d0b17",
+  cartao: "#15121f",
+  linha: "#2a2640",
+  texto: "#eeebf8",
+  suave: "#a7a1c4",
+  violeta: "#9d85ff",
+  botao: "#6845f0",
+  chave: "#c4b5ff",
+  string: "#b9f5c8",
+  verde: "#5ee08a",
+};
+const svg = (w, h, corpo, titulo) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img"><title>${titulo}</title>${corpo}</svg>\n`;
+const r = (n) => Math.round(n * 10) / 10;
+
+// ---------- Calendário de contribuições ----------
+const dados = JSON.parse(readFileSync(join(raiz, "src/data/contribuicoes.json"), "utf8"));
+{
+  const DESDE = "2026-06-01";
+  const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  const CORES = ["#211d33", "#3b2a7a", "#5a3fc0", "#7d5cf2", "#b3a0ff"];
+  const nivel = (n) => (n === 0 ? 0 : n <= 2 ? 1 : n <= 5 ? 2 : n <= 10 ? 3 : 4);
+  const hoje = dados.geradoEm;
+  const inicio = new Date(`${DESDE}T00:00:00Z`);
+  inicio.setUTCDate(inicio.getUTCDate() - inicio.getUTCDay());
+  const fim = new Date(`${hoje}T00:00:00Z`);
+  const ESQ = 64, TOPO = 104, W = 840;
+  const nCols = Math.ceil((fim - inicio) / 864e5 / 7) + 1;
+  const PASSO = Math.min(26, Math.floor((W - ESQ - 28) / nCols)), GAP = 4, CEL = PASSO - GAP;
+
+  let celulas = "", rotulos = "", col = 0, mesAnterior = -1;
+  for (const d = new Date(inicio); d <= fim; col++) {
+    for (let lin = 0; lin < 7; lin++, d.setUTCDate(d.getUTCDate() + 1)) {
+      const data = d.toISOString().slice(0, 10);
+      if (data < DESDE || data > hoje) continue;
+      const mes = d.getUTCMonth();
+      if (mes !== mesAnterior) {
+        rotulos += texto(fonte.texto, MESES[mes], ESQ + col * PASSO, TOPO - 10, 12, C.suave);
+        mesAnterior = mes;
+      }
+      const n = dados.dias[data] ?? 0;
+      celulas += `<rect x="${ESQ + col * PASSO}" y="${TOPO + lin * PASSO}" width="${CEL}" height="${CEL}" rx="3" fill="${CORES[nivel(n)]}"/>`;
+    }
+  }
+  const H = TOPO + 7 * PASSO + 52;
+  const dia = (t, lin) => texto(fonte.texto, t, 28, TOPO + lin * PASSO + CEL / 2 + 4, 12, C.suave);
+  let legenda = texto(fonte.texto, "menos", W - 32 - 5 * 17 - 8, H - 24, 12, C.suave, { ancora: "end" });
+  CORES.forEach((c, i) => (legenda += `<rect x="${W - 32 - (5 - i) * 17}" y="${H - 35}" width="13" height="13" rx="3" fill="${c}"/>`));
+  legenda += texto(fonte.texto, "mais", W - 28, H - 24, 12, C.suave);
+  const corpo =
+    `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="20" fill="${C.cartao}" stroke="${C.linha}"/>` +
+    texto(fonte.titulo, `${dados.totais.commits} commits desde junho`, 28, 52, 28, C.texto, { espaco: -0.03 }) +
+    texto(fonte.texto, "estágio + projetos pessoais, um quadrado por dia", 28, 76, 14, C.suave) +
+    rotulos + dia("seg", 1) + dia("qua", 3) + dia("sex", 5) + celulas + legenda;
+  writeFileSync(join(raiz, "public/contribuicoes.svg"), svg(W, H, corpo, `${dados.totais.commits} commits desde junho de 2026`));
+  console.log("Calendário salvo em public/contribuicoes.svg");
+}
+
+// ---------- Peças do README do perfil ----------
+const destino = process.argv[2] && resolve(process.argv[2]);
+if (destino) {
+  const salvar = (nome, conteudo) => {
+    const arq = join(destino, nome);
+    mkdirSync(dirname(arq), { recursive: true });
+    writeFileSync(arq, conteudo);
+    console.log("  " + nome);
+  };
+
+  // Banner com nome, cargo e foto
+  {
+    const W = 840, H = 250;
+    const resp = await fetch("https://avatars.githubusercontent.com/migueldecarlogomes?s=300");
+    const foto = Buffer.from(await resp.arrayBuffer()).toString("base64");
+    const corpo =
+      `<defs><clipPath id="f"><circle cx="712" cy="125" r="84"/></clipPath><radialGradient id="g" cx=".85" cy=".5" r=".6"><stop offset="0" stop-color="#6845f0" stop-opacity=".35"/><stop offset="1" stop-color="#6845f0" stop-opacity="0"/></radialGradient></defs>` +
+      `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="24" fill="${C.cartao}" stroke="${C.linha}"/>` +
+      `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="24" fill="url(#g)"/>` +
+      texto(fonte.textoMedio, "Olá, eu sou o", 44, 70, 18, C.suave) +
+      texto(fonte.titulo, "Miguel de Carlo Gomes", 42, 122, 48, C.texto, { espaco: -0.035 }) +
+      texto(fonte.tituloMedio, "Desenvolvedor back-end .NET", 44, 164, 26, C.violeta, { espaco: -0.02 }) +
+      texto(fonte.texto, "Estagiário no BNE   •   ADS na UTP   •   Curitiba, PR", 44, 204, 16, C.suave) +
+      `<circle cx="712" cy="125" r="90" fill="none" stroke="${C.botao}" stroke-width="3"/>` +
+      `<image href="data:image/jpeg;base64,${foto}" x="628" y="41" width="168" height="168" clip-path="url(#f)"/>`;
+    salvar("banner.svg", svg(W, H, corpo, "Miguel de Carlo Gomes, desenvolvedor back-end .NET"));
+  }
+
+  // Botões
+  const botao = (nome, rotulo, cheio) => {
+    const tam = 16, w = r(largura(fonte.textoForte, rotulo, tam) + 52), h = 46;
+    const corpo =
+      `<rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="${(h - 2) / 2}" fill="${cheio ? C.botao : C.cartao}" stroke="${cheio ? C.botao : C.linha}" stroke-width="1.5"/>` +
+      texto(fonte.textoForte, rotulo, w / 2, 29, tam, cheio ? "#ffffff" : C.texto, { ancora: "middle" });
+    salvar(`botoes/${nome}.svg`, svg(w, h, corpo, rotulo));
+  };
+  botao("portfolio", "Ver meu portfólio", true);
+  botao("linkedin", "LinkedIn", false);
+  botao("curriculo", "Currículo", false);
+  botao("email", "E-mail", false);
+
+  // Títulos das seções
+  for (const [nome, rotulo] of [["stack", "Stack"], ["projetos", "Projetos"], ["contribuicoes", "Contribuições"], ["agora", "Agora"]]) {
+    const W = 840, H = 64;
+    const fim = 22 + largura(fonte.titulo, rotulo, 32, -0.03);
+    const corpo =
+      `<rect x="2" y="22" width="12" height="12" rx="3" fill="${C.botao}"/>` +
+      texto(fonte.titulo, rotulo, 24, 40, 32, C.texto, { espaco: -0.03 }) +
+      `<line x1="${r(fim + 20)}" y1="29" x2="${W - 2}" y2="29" stroke="${C.linha}" stroke-width="1.5"/>`;
+    salvar(`titulos/${nome}.svg`, svg(W, H, corpo, rotulo));
+  }
+
+  // Rótulos das categorias da stack
+  for (const [nome, rotulo] of [["backend", "Back-end"], ["banco", "Banco de dados"], ["frontend", "Front-end"], ["ferramentas", "Ferramentas"]]) {
+    const tam = 14, w = r(largura(fonte.textoForte, rotulo, tam) + 30), h = 30;
+    const corpo =
+      `<rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="${(h - 1) / 2}" fill="${C.cartao}" stroke="${C.linha}"/>` +
+      texto(fonte.textoForte, rotulo, w / 2, 20, tam, C.suave, { ancora: "middle" });
+    salvar(`rotulos/${nome}.svg`, svg(w, h, corpo, rotulo));
+  }
+
+  // Cartões de projeto
+  const cartao = (nome, { tipo, titulo, descricao, techs }) => {
+    const W = 412, H = 200;
+    const linhas = quebrar(fonte.texto, descricao, 15, W - 56).slice(0, 2);
+    let x = 28, chips = "";
+    for (const [t, cor] of techs) {
+      chips += `<circle cx="${r(x + 5)}" cy="167" r="5" fill="${cor}"/>` + texto(fonte.textoMedio, t, x + 15, 172, 13, C.suave);
+      x += 15 + largura(fonte.textoMedio, t, 13) + 18;
+    }
+    const corpo =
+      `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="20" fill="${C.cartao}" stroke="${C.linha}"/>` +
+      texto(fonte.textoMedio, tipo, 28, 40, 13, C.violeta) +
+      texto(fonte.titulo, titulo, 27, 78, 32, C.texto, { espaco: -0.03 }) +
+      linhas.map((l, i) => texto(fonte.texto, l, 28, 112 + i * 21, 15, "#cfcae6")).join("") +
+      chips;
+    salvar(`projetos/${nome}.svg`, svg(W, H, corpo, `${titulo}: ${descricao}`));
+  };
+  cartao("bardie", {
+    tipo: "Projeto pessoal",
+    titulo: "Bardie",
+    descricao: "Jogo de rolê: check-in num bar de verdade, partida da noite e pontos pelo que você faz lá.",
+    techs: [["Node.js", "#5fa04e"], ["TypeScript", "#3178c6"], ["PostgreSQL", "#4169e1"]],
+  });
+  cartao("moveon", {
+    tipo: "Estágio no BNE",
+    titulo: "MoveOn",
+    descricao: "Gestão de pessoas: organograma, importação em lote, turnover e readmissão, da API até a tela.",
+    techs: [["C#", "#a179dc"], ["ASP.NET Core", "#7b61ff"], ["SQL Server", "#cc2927"]],
+  });
+
+  // "Agora", no formato da resposta de API do site
+  {
+    const W = 840;
+    const campos = [
+      ["trabalhando", "MoveOn, gestão de pessoas do BNE"],
+      ["construindo", "Bardie, app de jogo social em bares"],
+      ["estudando", "ADS na UTP, 3º período"],
+      ["foco", "me consolidar no back-end .NET"],
+    ];
+    const T = 15, L = 26, y0 = 96, H = y0 + (campos.length + 1) * L + 30;
+    let json = texto(fonte.mono, "{", 32, y0, T, C.texto);
+    campos.forEach(([k, v], i) => {
+      const y = y0 + (i + 1) * L;
+      const chave = `"${k}"`;
+      let x = 32 + largura(fonte.mono, "  ", T);
+      json += texto(fonte.mono, chave, x, y, T, C.chave);
+      json += texto(fonte.mono, ":", x + largura(fonte.mono, chave, T), y, T, C.texto);
+      x += largura(fonte.mono, chave + ": ", T);
+      json += texto(fonte.mono, `"${v}"${i < campos.length - 1 ? "," : ""}`, x, y, T, C.string);
+    });
+    json += texto(fonte.mono, "}", 32, y0 + (campos.length + 1) * L, T, C.texto);
+    const metodo = "GET /miguel/agora";
+    const wChip = largura(fonte.mono, metodo, 14) + 28;
+    const corpo =
+      `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="20" fill="${C.cartao}" stroke="${C.linha}"/>` +
+      `<rect x="20" y="20" width="${r(wChip)}" height="34" rx="9" fill="${C.botao}"/>` +
+      texto(fonte.mono, metodo, 34, 42, 14, "#ffffff") +
+      `<circle cx="${r(wChip + 44)}" cy="37" r="5" fill="${C.verde}"/>` +
+      texto(fonte.mono, "200 OK", wChip + 56, 42, 13, C.suave) +
+      json;
+    salvar("agora.svg", svg(W, H, corpo, "Agora: estágio no MoveOn, construindo o Bardie, ADS na UTP, foco em back-end .NET"));
+  }
+}

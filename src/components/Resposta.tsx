@@ -42,7 +42,7 @@ export function Resposta({ rotas }: { rotas: { caminho: string; corpo: Json }[] 
   const [atual, setAtual] = useState(0);
   const rota = rotas[atual];
   return (
-    <div className="overflow-hidden rounded-2xl bg-noite text-[13.5px] text-[#e4e0f5] shadow-[0_30px_60px_-25px_rgb(29_24_56/0.6)]">
+    <div className="overflow-hidden rounded-2xl bg-noite ring-1 ring-linha text-[13.5px] text-[#e4e0f5] shadow-[0_30px_80px_-30px_rgb(104_69_240/0.45)]">
       <div role="tablist" aria-label="Rotas" className="flex flex-wrap gap-1 border-b border-white/10 p-2">
         {rotas.map((r, i) => (
           <button
@@ -50,7 +50,7 @@ export function Resposta({ rotas }: { rotas: { caminho: string; corpo: Json }[] 
             role="tab"
             aria-selected={i === atual}
             onClick={() => setAtual(i)}
-            className={`rounded-lg px-2.5 py-1.5 font-mono text-[12.5px] transition-colors ${i === atual ? "bg-violeta text-white" : "text-[#a39dc2] hover:bg-white/5 hover:text-white"}`}
+            className={`rounded-lg px-2.5 py-1.5 font-mono text-[12.5px] transition-colors ${i === atual ? "bg-botao text-white" : "text-[#a39dc2] hover:bg-cartao/5 hover:text-white"}`}
           >
             <span className="opacity-70">GET</span> {r.caminho}
           </button>

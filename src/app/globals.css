@@ -1,21 +1,24 @@
 @import "tailwindcss";
 
-/* Paleta própria: papel lilás, tinta índigo e o roxo do .NET como destaque */
+/* Tema escuro próprio: noite índigo, texto lilás claro e o roxo do .NET como destaque */
 @theme inline {
-  --color-papel: #f4f3f9;
-  --color-papel-2: #ebe9f4;
-  --color-tinta: #191530;
-  --color-suave: #5e5977;
-  --color-linha: #dcd8ea;
-  --color-violeta: #512bd4;
-  --color-violeta-claro: #e6e0fb;
-  --color-noite: #1d1838;
+  --color-papel: #0d0b17;
+  --color-papel-2: #1c1830;
+  --color-cartao: #15121f;
+  --color-tinta: #eeebf8;
+  --color-suave: #a7a1c4;
+  --color-linha: #2a2640;
+  --color-violeta: #9d85ff;
+  --color-botao: #6845f0;
+  --color-violeta-claro: #221b42;
+  --color-noite: #120f1f;
   --font-display: var(--font-bricolage);
   --font-sans: var(--font-instrument);
   --font-mono: var(--font-jetbrains);
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
 }
 
@@ -28,7 +31,7 @@ body {
 }
 
 ::selection {
-  background: var(--color-violeta);
+  background: var(--color-botao);
   color: white;
 }
 

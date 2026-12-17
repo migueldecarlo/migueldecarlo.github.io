@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Barras } from "@/components/Barras";
@@ -45,7 +45,7 @@ export default async function PaginaProjeto({ params }: Props) {
       {p.links.length > 0 && (
         <div className="mt-6 flex flex-wrap gap-3">
           {p.links.map((l) => (
-            <a key={l.url} href={l.url} className="rounded-full bg-violeta px-6 py-3 font-medium text-white hover:bg-tinta">{l.rotulo}</a>
+            <a key={l.url} href={l.url} className="rounded-full bg-botao px-6 py-3 font-medium text-white hover:bg-violeta hover:text-papel">{l.rotulo}</a>
           ))}
         </div>
       )}
@@ -94,7 +94,7 @@ export default async function PaginaProjeto({ params }: Props) {
           </section>
 
           {contrib && contrib.commits + contrib.prs > 0 && (
-            <section className="rounded-2xl bg-white p-5">
+            <section className="rounded-2xl bg-cartao p-5">
               <h2 className="font-semibold">Minhas contribuições</h2>
               <p className="mt-3 flex gap-6">
                 <span><strong className="titulo block text-4xl">{contrib.commits}</strong><span className="text-sm text-suave">commits</span></span>

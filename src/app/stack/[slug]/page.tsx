@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { IconeTec } from "@/components/IconeTec";
@@ -59,7 +59,7 @@ export default async function PaginaTecnologia({ params }: Props) {
           <ul className="mt-4 flex flex-wrap gap-3">
             {vizinhas.map((x) => (
               <li key={x.slug}>
-                <Link href={`/stack/${x.slug}/`} className="flex items-center gap-2 rounded-full bg-white py-1.5 pr-4 pl-1.5 hover:text-violeta">
+                <Link href={`/stack/${x.slug}/`} className="flex items-center gap-2 rounded-full bg-cartao py-1.5 pr-4 pl-1.5 hover:text-violeta">
                   <IconeTec tec={x} tamanho={28} /> {x.nome}
                 </Link>
               </li>

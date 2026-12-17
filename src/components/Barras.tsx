@@ -1,7 +1,7 @@
 import { nomeMes } from "@/lib/contribuicoes";
 
 /** Gráfico de barras simples por mês, sem biblioteca. */
-export function Barras({ valores, cor = "#512bd4", unidade }: { valores: Record<string, number>; cor?: string; unidade: string }) {
+export function Barras({ valores, cor = "#7d5cf2", unidade }: { valores: Record<string, number>; cor?: string; unidade: string }) {
   const entradas = Object.entries(valores).sort(([a], [b]) => a.localeCompare(b));
   const max = Math.max(1, ...entradas.map(([, v]) => v));
   return (

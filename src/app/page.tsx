@@ -27,9 +27,9 @@ export default function Inicio() {
           </h1>
           <p className="mt-7 max-w-xl text-xl leading-relaxed text-suave">{perfil.resumo}</p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link href="/projetos/" className="rounded-full bg-violeta px-6 py-3 font-medium text-white hover:bg-tinta">Ver projetos</Link>
-            <a href={perfil.linkedin} className="rounded-full border border-linha bg-white px-6 py-3 font-medium hover:border-tinta">LinkedIn</a>
-            <a href={perfil.github} className="rounded-full border border-linha bg-white px-6 py-3 font-medium hover:border-tinta">GitHub</a>
+            <Link href="/projetos/" className="rounded-full bg-botao px-6 py-3 font-medium text-white hover:bg-violeta hover:text-papel">Ver projetos</Link>
+            <a href={perfil.linkedin} className="rounded-full border border-linha bg-cartao px-6 py-3 font-medium hover:border-tinta">LinkedIn</a>
+            <a href={perfil.github} className="rounded-full border border-linha bg-cartao px-6 py-3 font-medium hover:border-tinta">GitHub</a>
           </div>
         </div>
         <Resposta rotas={rotasApi} />
@@ -37,7 +37,7 @@ export default function Inicio() {
 
       {/* O estágio, com tudo o que eu entreguei agrupado por área */}
       {moveon?.areas && (
-        <section className="rounded-[28px] bg-white px-6 py-12 md:px-12 md:py-16">
+        <section className="rounded-[28px] bg-cartao px-6 py-12 md:px-12 md:py-16">
           <div className="grid gap-6 md:grid-cols-[1fr_1.6fr] md:gap-12">
             <div>
               <h2 className="titulo text-4xl md:text-5xl">O que eu faço no estágio</h2>
@@ -104,7 +104,7 @@ export default function Inicio() {
         <p className="mt-4 max-w-2xl text-suave">
           Somando o estágio e os projetos pessoais. Cada quadrado é um dia, e quanto mais escuro, mais commits.
         </p>
-        <div className="mt-8 rounded-[28px] bg-white p-6 md:p-8">
+        <div className="mt-8 rounded-[28px] bg-cartao p-6 md:p-8">
           <Calendario dias={dias} de="2026-06-01" ate={geradoEm} />
         </div>
         <Link href="/contribuicoes/" className="mt-5 inline-block font-medium text-violeta underline underline-offset-4 hover:text-tinta">
