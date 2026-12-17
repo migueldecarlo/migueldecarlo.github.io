@@ -36,6 +36,7 @@ const tentar = (fn, rotulo) => {
 };
 
 const dias = {}; // "aaaa-mm-dd" -> commits
+const diasEstagio = {}; // só os commits que não estão no GitHub (repositórios da empresa no Azure)
 const projetos = {}; // id -> { commits, prs, porDia }
 const somar = (obj, chave, n = 1) => { obj[chave] = (obj[chave] ?? 0) + n; };
 const projeto = (id) => (projetos[id] ??= { commits: 0, prs: 0, porMes: {} });
@@ -54,6 +55,7 @@ for (const { projeto: id, caminho } of REPOS_LOCAIS) {
   if (!saida) continue;
   const datas = saida.split(/\r?\n/).filter(Boolean);
   datas.forEach((d) => contarCommit(id, d));
+  if (id === "moveon") datas.forEach((d) => somar(diasEstagio, d));
   console.log(`✓ ${caminho}: ${datas.length} commits`);
 }
 
@@ -94,6 +96,7 @@ const resultado = {
   geradoEm: new Date().toISOString().slice(0, 10),
   totais: { commits: totalCommits, prs: prsTotal, diasAtivos: Object.keys(dias).length },
   dias: Object.fromEntries(Object.entries(dias).sort()),
+  diasEstagio: Object.fromEntries(Object.entries(diasEstagio).sort()),
   prsPorMes: Object.fromEntries(Object.entries(prsPorMes).sort()),
   projetos,
 };
@@ -103,5 +106,5 @@ mkdirSync(dirname(destino), { recursive: true });
 writeFileSync(destino, JSON.stringify(resultado, null, 2) + "\n");
 console.log(`\nSalvo em ${destino}: ${totalCommits} commits, ${prsTotal} PRs.`);
 
-// Desenha o calendário (public/contribuicoes.svg) com os números novos.
-await import("./gerar-svgs.mjs");
+// Atualiza o GitHub e desenha o calendário (public/contribuicoes.svg) com os números novos.
+await import("./atualizar-github.mjs");

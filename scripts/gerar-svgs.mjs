@@ -25,17 +25,29 @@ const svg = (w, h, corpo, titulo) =>
 const r = (n) => Math.round(n * 10) / 10;
 
 // ---------- Calendário de contribuições ----------
+// GitHub (src/data/github.json, atualizado todo dia pela automação de deploy) + commits do estágio no Azure.
 const dados = JSON.parse(readFileSync(join(raiz, "src/data/contribuicoes.json"), "utf8"));
 {
-  const DESDE = "2026-06-01";
+  const github = JSON.parse(readFileSync(join(raiz, "src/data/github.json"), "utf8"));
+  const dias = { ...github.dias };
+  for (const [d, n] of Object.entries(dados.diasEstagio ?? {})) dias[d] = (dias[d] ?? 0) + n;
+  const hoje = github.atualizadoEm;
+  const mais = (data, n) => { const d = new Date(`${data}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const umAno = mais(hoje, -364);
+  const ativos = Object.keys(dias).filter((d) => dias[d] > 0 && d >= umAno && d <= hoje).sort();
+  const total = ativos.reduce((s, d) => s + dias[d], 0);
+  let atual = 0;
+  for (let d = (dias[hoje] ?? 0) > 0 ? hoje : mais(hoje, -1); (dias[d] ?? 0) > 0; d = mais(d, -1)) atual++;
+  const primeiroMes = ativos.length ? `${ativos[0].slice(0, 7)}-01` : umAno;
+  const DESDE = primeiroMes > umAno ? primeiroMes : umAno;
+
   const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
   const CORES = ["#211d33", "#3b2a7a", "#5a3fc0", "#7d5cf2", "#b3a0ff"];
   const nivel = (n) => (n === 0 ? 0 : n <= 2 ? 1 : n <= 5 ? 2 : n <= 10 ? 3 : 4);
-  const hoje = dados.geradoEm;
   const inicio = new Date(`${DESDE}T00:00:00Z`);
   inicio.setUTCDate(inicio.getUTCDate() - inicio.getUTCDay());
   const fim = new Date(`${hoje}T00:00:00Z`);
-  const TOPO = 104, W = 840;
+  const TOPO = 112, W = 840;
   const nCols = Math.ceil((fim - inicio) / 864e5 / 7) + 1;
   const PASSO = Math.min(26, Math.floor((W - 92) / nCols)), GAP = 4, CEL = PASSO - GAP;
   const ESQ = Math.round(64 + (W - 92 - nCols * PASSO) / 2);
@@ -50,24 +62,40 @@ const dados = JSON.parse(readFileSync(join(raiz, "src/data/contribuicoes.json"),
         rotulos += texto(fonte.texto, MESES[mes], ESQ + col * PASSO, TOPO - 10, 12, C.suave);
         mesAnterior = mes;
       }
-      const n = dados.dias[data] ?? 0;
+      const n = dias[data] ?? 0;
       celulas += `<rect x="${ESQ + col * PASSO}" y="${TOPO + lin * PASSO}" width="${CEL}" height="${CEL}" rx="3" fill="${CORES[nivel(n)]}"/>`;
     }
   }
   const H = TOPO + 7 * PASSO + 52;
   const dia = (t, lin) => texto(fonte.texto, t, ESQ - 36, TOPO + lin * PASSO + CEL / 2 + 4, 12, C.suave);
-  let legenda = texto(fonte.texto, "menos", W - 32 - 5 * 17 - 8, H - 24, 12, C.suave, { ancora: "end" });
-  CORES.forEach((c, i) => (legenda += `<rect x="${W - 32 - (5 - i) * 17}" y="${H - 35}" width="13" height="13" rx="3" fill="${c}"/>`));
-  legenda += texto(fonte.texto, "mais", W - 28, H - 24, 12, C.suave);
+
+  // Abinhas com os números: a primeira cheia (o total), as outras com contorno.
+  const fmt = (n) => n.toLocaleString("pt-BR");
+  const abas = [
+    [fmt(total), " contribuições no último ano", true],
+    [`${atual} ${atual === 1 ? "dia" : "dias"}`, " seguidos agora", false],
+    [fmt(ativos.length), " dias com contribuição", false],
+  ];
+  let abasSvg = "", x = 28;
+  for (const [num, rot, cheia] of abas) {
+    const wNum = largura(fonte.titulo, num, 17), w = r(wNum + largura(fonte.texto, rot, 14) + 32);
+    abasSvg +=
+      `<rect x="${r(x)}" y="26" width="${w}" height="40" rx="20" fill="${cheia ? C.botao : C.fundo}" stroke="${cheia ? C.botao : C.linha}" stroke-width="1.5"/>` +
+      texto(fonte.titulo, num, x + 16, 52, 17, "#ffffff") +
+      texto(fonte.texto, rot, x + 16 + wNum, 51, 14, cheia ? "#e4ddff" : C.suave);
+    x += w + 10;
+  }
+  const [a, m, dd] = hoje.split("-");
+  let legenda = texto(fonte.texto, `atualizado sozinho todo dia  •  ${dd}/${m}/${a}`, 28, H - 24, 12, C.suave);
+  legenda += texto(fonte.texto, "menos", W - 50 - 5 * 17 - 8, H - 24, 12, C.suave, { ancora: "end" });
+  CORES.forEach((c, i) => (legenda += `<rect x="${W - 50 - (5 - i) * 17}" y="${H - 35}" width="13" height="13" rx="3" fill="${c}"/>`));
+  legenda += texto(fonte.texto, "mais", W - 46, H - 24, 12, C.suave);
   const corpo =
     `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="20" fill="${C.cartao}" stroke="${C.linha}"/>` +
-    texto(fonte.titulo, `${dados.totais.commits} commits desde junho`, 28, 52, 28, C.texto, { espaco: -0.03 }) +
-    texto(fonte.texto, "estágio + projetos pessoais, um quadrado por dia", 28, 76, 14, C.suave) +
-    rotulos + dia("seg", 1) + dia("qua", 3) + dia("sex", 5) + celulas + legenda;
-  writeFileSync(join(raiz, "public/contribuicoes.svg"), svg(W, H, corpo, `${dados.totais.commits} commits desde junho de 2026`));
-  console.log("Calendário salvo em public/contribuicoes.svg");
+    abasSvg + rotulos + dia("seg", 1) + dia("qua", 3) + dia("sex", 5) + celulas + legenda;
+  writeFileSync(join(raiz, "public/contribuicoes.svg"), svg(W, H, corpo, `${total} contribuições no último ano`));
+  console.log(`Calendário salvo em public/contribuicoes.svg (${total} no último ano, ${atual} dias seguidos)`);
 }
-
 // ---------- Peças do README do perfil ----------
 const destino = process.argv[2] && resolve(process.argv[2]);
 if (destino) {
@@ -81,18 +109,31 @@ if (destino) {
   // Banner com nome, cargo e foto
   {
     const W = 840, H = 250;
-    const resp = await fetch("https://avatars.githubusercontent.com/migueldecarlogomes?s=300");
-    const foto = Buffer.from(await resp.arrayBuffer()).toString("base64");
+    // Sem foto (ela já aparece no avatar do perfil): no lugar, um trecho de C# com o que eu faço.
+    const T = 15, LH = 25, X0 = 532, Y0 = 82;
+    const tokens = [
+      [["var ", "#c4b5ff"], ["miguel", C.texto], [" = ", C.suave], ["new ", "#c4b5ff"], ["Dev", "#5ee0c8"], ["()", C.suave]],
+      [["{", C.suave]],
+      [["  Stack", C.texto], [" = ", C.suave], ["\".NET\"", C.string], [",", C.suave]],
+      [["  Banco", C.texto], [" = ", C.suave], ["\"SQL Server\"", C.string], [",", C.suave]],
+      [["  Aprendendo", C.texto], [" = ", C.suave], ["true", "#ffb86b"]],
+      [["};", C.suave]],
+    ];
+    let codigo = `<rect x="${X0 - 24}" y="34" width="${W - X0 - 10}" height="182" rx="18" fill="${C.fundo}" stroke="${C.linha}"/>`;
+    [0, 1, 2].forEach((i) => (codigo += `<circle cx="${X0 - 6 + i * 16}" cy="54" r="4.5" fill="${["#ff6b8a", "#ffb86b", "#5ee08a"][i]}" opacity=".85"/>`));
+    tokens.forEach((linha, i) => {
+      let x = X0;
+      for (const [s, cor] of linha) { codigo += texto(fonte.mono, s, x, Y0 + i * LH, T, cor); x += largura(fonte.mono, s, T); }
+    });
     const corpo =
-      `<defs><clipPath id="f"><circle cx="712" cy="125" r="84"/></clipPath><radialGradient id="g" cx=".85" cy=".5" r=".6"><stop offset="0" stop-color="#6845f0" stop-opacity=".35"/><stop offset="1" stop-color="#6845f0" stop-opacity="0"/></radialGradient></defs>` +
+      `<defs><radialGradient id="g" cx=".85" cy=".5" r=".6"><stop offset="0" stop-color="#6845f0" stop-opacity=".35"/><stop offset="1" stop-color="#6845f0" stop-opacity="0"/></radialGradient></defs>` +
       `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="24" fill="${C.cartao}" stroke="${C.linha}"/>` +
       `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="24" fill="url(#g)"/>` +
       texto(fonte.textoMedio, "Olá, eu sou o", 44, 70, 18, C.suave) +
-      texto(fonte.titulo, "Miguel de Carlo Gomes", 42, 122, 48, C.texto, { espaco: -0.035 }) +
-      texto(fonte.tituloMedio, "Desenvolvedor back-end .NET", 44, 164, 26, C.violeta, { espaco: -0.02 }) +
-      texto(fonte.texto, "Estagiário no BNE   •   ADS na UTP   •   Curitiba, PR", 44, 204, 16, C.suave) +
-      `<circle cx="712" cy="125" r="90" fill="none" stroke="${C.botao}" stroke-width="3"/>` +
-      `<image href="data:image/jpeg;base64,${foto}" x="628" y="41" width="168" height="168" clip-path="url(#f)"/>`;
+      texto(fonte.titulo, "Miguel de Carlo Gomes", 42, 120, 40, C.texto, { espaco: -0.035 }) +
+      texto(fonte.tituloMedio, "Desenvolvedor back-end .NET", 44, 160, 24, C.violeta, { espaco: -0.02 }) +
+      texto(fonte.texto, "Estagiário no BNE  •  ADS na UTP  •  Curitiba", 44, 200, 15, C.suave) +
+      codigo;
     salvar("banner.svg", svg(W, H, corpo, "Miguel de Carlo Gomes, desenvolvedor back-end .NET"));
   }
 

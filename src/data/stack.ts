@@ -1,4 +1,4 @@
-﻿// Cada tecnologia vira uma página em /stack/<slug>.
+// Cada tecnologia vira uma página em /stack/<slug>.
 // Os badges do README do GitHub apontam para essas páginas, então não troque um slug sem atualizar o README.
 
 export type Categoria = "Back-end" | "Banco de dados" | "Front-end" | "Ferramentas";
@@ -90,10 +90,10 @@ export const stack: Tecnologia[] = [
     oQueE:
       "Node.js é o ambiente que roda JavaScript (e TypeScript) fora do navegador, no servidor. É muito usado para APIs, scripts e ferramentas de linha de comando.",
     comoUso: [
-      "A API do Bardie é em Node.js 24 com TypeScript e o framework Hono: são 22 módulos e quase 200 endpoints.",
+      "A API do Bardie é em Node.js 24 com TypeScript e o framework Hono: são 22 módulos e mais de 170 rotas.",
       "Organizo cada módulo em camadas: rotas, validação com Zod (schema), regras de negócio (service) e acesso ao banco (repository).",
       "Toda rota depois do login passa por middlewares de autenticação, limite de pedidos por pessoa e limite de tamanho do corpo.",
-      "O acesso ao banco é injetado na API, então os mais de 50 testes rodam com um banco falso usando o test runner nativo do Node.",
+      "O acesso ao banco é injetado na API, então os 52 testes da API rodam com um banco falso usando o test runner nativo do Node.",
       "Em produção, a mesma API roda como função serverless na Vercel; também escrevo scripts em Node, como a importação de horários dos bares.",
     ],
     projetos: ["bardie"],

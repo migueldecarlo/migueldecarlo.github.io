@@ -1,15 +1,13 @@
 import Link from "next/link";
-import { Calendario } from "@/components/Calendario";
+import { ContribuicoesAoVivo } from "@/components/ContribuicoesAoVivo";
 import { IconeTec } from "@/components/IconeTec";
 import { LinhaProjeto } from "@/components/LinhaProjeto";
 import { Resposta } from "@/components/Resposta";
 import { experiencia, perfil, rotasApi } from "@/data/perfil";
 import { projeto, projetos } from "@/data/projetos";
 import { categorias, stack } from "@/data/stack";
-import { contribuicoes } from "@/lib/contribuicoes";
 
 export default function Inicio() {
-  const { totais, geradoEm, dias } = contribuicoes;
   const moveon = projeto("moveon");
 
   return (
@@ -100,12 +98,12 @@ export default function Inicio() {
 
       {/* Contribuições */}
       <section className="pt-24">
-        <h2 className="titulo text-4xl md:text-5xl">{totais.commits} commits desde junho</h2>
+        <h2 className="titulo text-4xl md:text-5xl">Contribuições</h2>
         <p className="mt-4 max-w-2xl text-suave">
-          Somando o estágio e os projetos pessoais. Cada quadrado é um dia, e quanto mais escuro, mais commits.
+          Estágio e projetos pessoais juntos. Cada quadrado é um dia, e quanto mais claro, mais contribuições.
         </p>
-        <div className="mt-8 rounded-[28px] bg-cartao p-6 md:p-8">
-          <Calendario dias={dias} de="2026-06-01" ate={geradoEm} />
+        <div className="mt-8">
+          <ContribuicoesAoVivo />
         </div>
         <Link href="/contribuicoes/" className="mt-5 inline-block font-medium text-violeta underline underline-offset-4 hover:text-tinta">
           Ver por projeto e por mês

@@ -1,4 +1,5 @@
 import dados from "@/data/contribuicoes.json";
+import github from "@/data/github.json";
 
 export type Contribuicoes = typeof dados;
 export const contribuicoes = dados;
@@ -64,4 +65,37 @@ export function commitsPorMes() {
     meses[m] = (meses[m] ?? 0) + n;
   }
   return meses;
+}
+
+// ---------- Contribuições ao vivo ----------
+// O calendário junta duas fontes: o gráfico do GitHub (API pública e gratuita, lida no navegador a cada visita)
+// e os commits do estágio, que ficam no Azure DevOps e vêm do script local (só contagens por dia).
+
+export const URL_API_GITHUB = "https://github-contributions-api.jogruber.de/v4/migueldecarlogomes?y=last";
+export const diasEstagio = (dados as { diasEstagio?: Record<string, number> }).diasEstagio ?? {};
+export const githubNoBuild = github as { atualizadoEm: string; dias: Record<string, number> };
+
+export function juntar(...fontes: Record<string, number>[]) {
+  const total: Record<string, number> = {};
+  for (const f of fontes) for (const [d, n] of Object.entries(f)) total[d] = (total[d] ?? 0) + n;
+  return total;
+}
+
+const somarDias = (data: string, n: number) => {
+  const d = new Date(`${data}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return iso(d);
+};
+
+/** Números do quadro: últimos 12 meses, dias ativos, sequência atual e recorde. */
+export function resumo(dias: Record<string, number>, hoje: string) {
+  const umAno = somarDias(hoje, -364);
+  const ativos = Object.keys(dias).filter((d) => dias[d] > 0 && d >= umAno && d <= hoje).sort();
+  const total = ativos.reduce((s, d) => s + dias[d], 0);
+  // A sequência atual não quebra só porque hoje ainda não teve commit.
+  let atual = 0;
+  for (let d = (dias[hoje] ?? 0) > 0 ? hoje : somarDias(hoje, -1); (dias[d] ?? 0) > 0; d = somarDias(d, -1)) atual++;
+  // O calendário começa no mês da primeira contribuição (no máximo 12 meses atrás).
+  const de = ativos.length ? `${ativos[0].slice(0, 7)}-01` > umAno ? `${ativos[0].slice(0, 7)}-01` : umAno : umAno;
+  return { total, diasAtivos: ativos.length, atual, recorde: maiorSequencia(dias), de };
 }

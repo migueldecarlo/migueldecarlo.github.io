@@ -1,10 +1,13 @@
-# Publica o site no GitHub Pages a cada push na main.
+# Publica o site no GitHub Pages a cada push na main e todo dia de manhã,
+# para o calendário de contribuições (no site e no README do perfil) nunca ficar desatualizado.
 name: Publicar
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "0 9 * * *" # 6h em Brasília
 
 permissions:
   contents: read
@@ -25,6 +28,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: node scripts/atualizar-github.mjs
       - run: npm run lint
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3

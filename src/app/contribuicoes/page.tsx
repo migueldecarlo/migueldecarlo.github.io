@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Barras } from "@/components/Barras";
-import { Calendario } from "@/components/Calendario";
+import { ContribuicoesAoVivo } from "@/components/ContribuicoesAoVivo";
 import { projeto } from "@/data/projetos";
-import { commitsPorMes, contribuicoes, maiorSequencia, projetosContrib } from "@/lib/contribuicoes";
+import { commitsPorMes, contribuicoes, projetosContrib } from "@/lib/contribuicoes";
 
 export const metadata: Metadata = { title: "Contribuições" };
 
 const NOMES: Record<string, string> = { "bne-outros": "Outros sistemas internos do BNE" };
 
 export default function PaginaContribuicoes() {
-  const { totais, dias, prsPorMes, geradoEm } = contribuicoes;
+  const { totais, prsPorMes, geradoEm } = contribuicoes;
 
   // Projetos sem página própria (exercícios e projetos de estudo) viram uma linha só.
   const agrupado: Record<string, { commits: number; prs: number }> = {};
@@ -28,33 +28,16 @@ export default function PaginaContribuicoes() {
     .sort((a, b) => b.commits + b.prs - (a.commits + a.prs));
   const maxTotal = Math.max(...lista.map((l) => l.commits + l.prs));
 
-  const numeros = [
-    { valor: totais.commits, rotulo: "commits" },
-    { valor: totais.prs, rotulo: "pull requests no estágio" },
-    { valor: totais.diasAtivos, rotulo: "dias com commit" },
-    { valor: maiorSequencia(dias), rotulo: "dias seguidos, meu recorde" },
-  ];
-
   return (
     <div className="mx-auto max-w-6xl px-5 pt-12 md:px-8">
       <h1 className="titulo text-6xl md:text-8xl">Contribuições</h1>
       <p className="mt-6 max-w-2xl text-xl text-suave">
-        Tudo o que eu commitei desde junho de 2026, no estágio e nos meus projetos. Atualizado em {geradoEm.split("-").reverse().join("/")}.
+        Tudo o que eu faço no estágio e nos meus projetos, num quadrado por dia. O calendário se atualiza sozinho.
       </p>
 
-      <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
-        {numeros.map((n) => (
-          <div key={n.rotulo} className="flex flex-col border-t-2 border-tinta pt-3">
-            <dt className="text-sm text-suave">{n.rotulo}</dt>
-            <dd className="titulo order-first text-5xl md:text-6xl">{n.valor}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <div className="mt-12 rounded-[28px] bg-cartao p-6 md:p-8">
-        <Calendario dias={dias} de="2026-06-01" ate={geradoEm} />
+      <div className="mt-12">
+        <ContribuicoesAoVivo numeros />
       </div>
-
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <section className="rounded-[28px] bg-cartao p-6 md:p-8">
           <h2 className="font-semibold">Commits por mês</h2>
@@ -68,6 +51,9 @@ export default function PaginaContribuicoes() {
 
       <section className="pt-20">
         <h2 className="titulo text-4xl">Por projeto</h2>
+        <p className="mt-3 text-suave">
+          {totais.commits} commits e {totais.prs} pull requests no estágio, contados até {geradoEm.split("-").reverse().join("/")}.
+        </p>
         <ul className="mt-8">
           {lista.map((l) => (
             <li key={l.id} className="grid gap-3 border-t border-linha py-5 md:grid-cols-[1fr_1.4fr] md:items-center md:gap-10">
@@ -86,7 +72,7 @@ export default function PaginaContribuicoes() {
       </section>
 
       <p className="mt-10 max-w-2xl text-sm leading-relaxed text-suave">
-        Os números vêm de um script que lê o Git dos meus repositórios, o GitHub e os pull requests do Azure DevOps. Ele guarda só contagens por dia e por projeto: nenhuma mensagem de commit, título de PR ou código da empresa sai do meu computador.
+        O calendário lê o meu GitHub ao vivo, por uma API pública, e soma os commits do estágio. Os números por projeto e por mês vêm de um script que lê o Git dos meus repositórios e os pull requests do Azure DevOps. Ele guarda só contagens: nenhuma mensagem de commit, título de PR ou código da empresa sai do meu computador.
       </p>
     </div>
   );

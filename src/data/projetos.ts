@@ -32,24 +32,26 @@ export const projetos: Projeto[] = [
     problema:
       "Sair para o bar com os amigos não tem placar. A ideia do Bardie é transformar a noite num jogo: você faz check-in num bar real, entra na partida daquela noite e pontua com sinuca, dardo, truco, karaokê e conhecendo gente.",
     solucao: [
-      "App em Expo e React Native que roda no Android (APK) e no navegador do iPhone, com câmera e GPS funcionando na web.",
-      "API em Node.js e Hono com 22 módulos e quase 200 endpoints: partidas, bares, jogos, rankings, feed, amizades, chat e moderação.",
-      "Busca de bares por distância com PostGIS e dados do OpenStreetMap, num raio de até 60 km de Curitiba.",
-      "Partidas públicas que abrem e fecham sozinhas pelo horário de cada bar, com tarefas agendadas no próprio banco.",
+      "Partida da noite: check-in confirmado pelo GPS, placar ao vivo, feed do que está rolando e votação do MVP.",
+      "Salas privadas para aniversário ou rolê em casa, com convite por código, link ou QR.",
+      "Rolê marcado: a turma escolhe até 5 bares, vota e a votação fecha sozinha antes do rolê.",
+      "Bandos (grupos fixos de amigos com placar próprio), feed, stories, chat, bloquear e denunciar.",
+      "Cuidado com a saúde: limites de bebida que ninguém desliga e pedido de ajuda para a galera.",
     ],
     destaquesTecnicos: [
-      "API em camadas (rotas → validação com Zod → service → repository), com login, limite de pedidos e limite de tamanho valendo para toda rota nova.",
-      "Mais de 50 testes da API com o test runner nativo do Node, usando um banco falso injetado na aplicação.",
-      "Regras de acesso por linha (RLS) no Postgres: cada pessoa só lê e altera o que pode.",
-      "Integração contínua no GitHub Actions e dois ambientes (produção e testes), cada um com seu banco.",
+      "API em Node.js e Hono com 22 módulos e mais de 170 rotas, em camadas (rotas → validação com Zod → service → repository), com login e limite de pedidos valendo para toda rota nova.",
+      "Postgres no Supabase com PostGIS para checar a distância do GPS até o bar, bares vindos do OpenStreetMap e regras de acesso por linha (RLS) em todas as tabelas.",
+      "Tarefas agendadas no próprio banco (pg_cron) que abrem e fecham partidas, apuram o MVP e calculam o ranking.",
+      "77 testes automáticos (API e app), incluindo um que joga uma noite inteira pela API, e testes das regras do banco num Postgres em memória (PGlite).",
+      "App em Expo e React Native instalável pelo navegador no iPhone e no Android (PWA), com integração contínua no GitHub Actions e deploy na Vercel.",
     ],
     stack: ["nodejs", "typescript", "postgresql", "react-native", "github-actions", "git", "claude-code"],
     links: [
       { rotulo: "Abrir o app", url: "https://bardie-mu.vercel.app" },
-      { rotulo: "Repositório demonstrativo", url: "https://github.com/migueldecarlogomes/Bardie" },
+      { rotulo: "Ver o repositório", url: "https://github.com/migueldecarlogomes/Bardie" },
     ],
     observacao:
-      "Testado com 6 pessoas. O código é privado: a estrutura real do projeto, com as pastas, os nomes dos arquivos e a arquitetura, está no repositório demonstrativo. Desenvolvido com o Claude Code como par de programação.",
+      "Em teste com amigos (a primeira rodada teve 6 pessoas). O repositório público mostra a estrutura real do projeto; o código-fonte fica num repositório privado e eu mostro numa conversa. Desenvolvido com o Claude Code como par de programação.",
     contribuicoes: "bardie",
   },
   {

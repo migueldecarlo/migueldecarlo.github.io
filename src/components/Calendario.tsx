@@ -3,7 +3,7 @@ import { nivel, semanas } from "@/lib/contribuicoes";
 const CORES = ["#211d33", "#3b2a7a", "#5a3fc0", "#7d5cf2", "#b3a0ff"];
 const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 
-/** Calendário de commits, um quadrado por dia, nos tons de roxo do site. */
+/** Calendário de contribuições, um quadrado por dia, nos tons de roxo do site. */
 export function Calendario({ dias, de, ate }: { dias: Record<string, number>; de: string; ate: string }) {
   const cols = semanas(dias, de, ate);
   // Rótulo do mês só na primeira semana em que ele aparece.
@@ -36,7 +36,7 @@ export function Calendario({ dias, de, ate }: { dias: Record<string, number>; de
               {semana.map((c) => (
                 <span
                   key={c.data}
-                  title={c.fora ? undefined : `${c.total} commit${c.total === 1 ? "" : "s"} em ${c.data.split("-").reverse().join("/")}`}
+                  title={c.fora ? undefined : `${c.total} ${c.total === 1 ? "contribuição" : "contribuições"} em ${c.data.split("-").reverse().join("/")}`}
                   className="h-3.5 w-3.5 rounded-[3px]"
                   style={{ background: c.fora ? "transparent" : CORES[nivel(c.total)] }}
                 />
@@ -50,7 +50,7 @@ export function Calendario({ dias, de, ate }: { dias: Record<string, number>; de
           mais
         </div>
       </div>
-      <figcaption className="sr-only">Calendário de commits por dia</figcaption>
+      <figcaption className="sr-only">Calendário de contribuições por dia</figcaption>
     </figure>
   );
 }
