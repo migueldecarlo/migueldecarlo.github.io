@@ -48,7 +48,7 @@ export const projetos: Projeto[] = [
     stack: ["nodejs", "typescript", "postgresql", "react-native", "github-actions", "git", "claude-code"],
     links: [
       { rotulo: "Abrir o app", url: "https://bardie-mu.vercel.app" },
-      { rotulo: "Ver o repositório", url: "https://github.com/migueldecarlogomes/Bardie" },
+      { rotulo: "Repositório demonstrativo", url: "https://github.com/migueldecarlogomes/Bardie" },
     ],
     observacao:
       "Em teste com amigos (a primeira rodada teve 6 pessoas). O repositório público mostra a estrutura real do projeto; o código-fonte fica num repositório privado e eu mostro numa conversa. Desenvolvido com o Claude Code como par de programação.",
