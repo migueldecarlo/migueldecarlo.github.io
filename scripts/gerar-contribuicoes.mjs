@@ -58,7 +58,7 @@ for (const { projeto: id, caminho } of REPOS_LOCAIS) {
 }
 
 // 2. Repositórios públicos do GitHub
-const repos = tentar(() => JSON.parse(rodar(`gh api "users/${GITHUB_USUARIO}/repos?per_page=100"`)), "GitHub") ?? [];
+const repos = tentar(() => JSON.parse(rodar(`gh api "user/repos?affiliation=owner&per_page=100"`)), "GitHub") ?? [];
 for (const r of repos) {
   if (r.fork || IGNORAR_GITHUB.includes(r.name)) continue;
   const saida = tentar(
