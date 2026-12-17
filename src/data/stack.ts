@@ -81,6 +81,24 @@ export const stack: Tecnologia[] = [
     projetos: ["moveon"],
   },
   {
+    slug: "nodejs",
+    nome: "Node.js",
+    sigla: "node",
+    cor: "#5fa04e",
+    categoria: "Back-end",
+    desde: "dez. 2026",
+    oQueE:
+      "Node.js é o ambiente que roda JavaScript (e TypeScript) fora do navegador, no servidor. É muito usado para APIs, scripts e ferramentas de linha de comando.",
+    comoUso: [
+      "A API do Bardie é em Node.js 24 com TypeScript e o framework Hono: são 22 módulos e quase 200 endpoints.",
+      "Organizo cada módulo em camadas: rotas, validação com Zod (schema), regras de negócio (service) e acesso ao banco (repository).",
+      "Toda rota depois do login passa por middlewares de autenticação, limite de pedidos por pessoa e limite de tamanho do corpo.",
+      "O acesso ao banco é injetado na API, então os mais de 50 testes rodam com um banco falso usando o test runner nativo do Node.",
+      "Em produção, a mesma API roda como função serverless na Vercel; também escrevo scripts em Node, como a importação de horários dos bares.",
+    ],
+    projetos: ["bardie"],
+  },
+  {
     slug: "sql-server",
     nome: "SQL Server",
     sigla: "SQL",
