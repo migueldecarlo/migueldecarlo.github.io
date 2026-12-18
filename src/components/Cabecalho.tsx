@@ -11,7 +11,7 @@ export function Cabecalho() {
   return (
     <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-5 md:px-8">
       <Link href="/" className="titulo text-2xl">
-        Miguel<span className="text-violeta">.</span>
+        Miguel<span className="text-destaque">.</span>
       </Link>
       <nav aria-label="Principal" className="flex items-center gap-1 text-[15px] sm:gap-2">
         {links.map((l) => (
@@ -19,7 +19,7 @@ export function Cabecalho() {
             {l.rotulo}
           </Link>
         ))}
-        <a href={perfil.curriculo} className="rounded-full bg-tinta px-4 py-1.5 font-medium text-papel hover:bg-violeta">
+        <a href={perfil.curriculo} className="rounded-full bg-tinta px-4 py-1.5 font-medium text-papel hover:bg-destaque">
           Currículo
         </a>
       </nav>

@@ -13,7 +13,7 @@ export function LinhaProjeto({ p }: { p: Projeto }) {
           <img src={p.logo} alt="" width={64} height={64} className="mt-1 h-14 w-14 shrink-0 rounded-2xl md:h-16 md:w-16" />
           <div className="min-w-0">
             <p className="text-sm text-suave">{p.tipo}</p>
-            <h3 className="titulo mt-2 text-4xl break-words transition-colors group-hover:text-violeta md:text-5xl">{p.nome}</h3>
+            <h3 className="titulo mt-2 text-4xl break-words transition-colors group-hover:text-destaque md:text-5xl">{p.nome}</h3>
           </div>
         </div>
         <div className="md:pt-7">
@@ -23,7 +23,7 @@ export function LinhaProjeto({ p }: { p: Projeto }) {
               const t = tecnologia(s);
               return t ? <span key={s} title={t.nome}><IconeTec tec={t} tamanho={30} /></span> : null;
             })}
-            <span className="ml-2 text-sm font-medium text-violeta underline-offset-4 group-hover:underline">Ver o projeto</span>
+            <span className="ml-2 text-sm font-medium text-destaque underline-offset-4 group-hover:underline">Ver o projeto</span>
           </div>
         </div>
       </Link>

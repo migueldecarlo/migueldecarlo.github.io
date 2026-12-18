@@ -45,7 +45,7 @@ export default function PaginaContribuicoes() {
         </section>
         <section className="rounded-[28px] bg-cartao p-6 md:p-8">
           <h2 className="font-semibold">Pull requests por mês no estágio</h2>
-          <div className="mt-6"><Barras valores={prsPorMes} cor="#b3a0ff" unidade="Pull requests" /></div>
+          <div className="mt-6"><Barras valores={prsPorMes} cor="#ff9ea2" unidade="Pull requests" /></div>
         </section>
       </div>
 
@@ -58,7 +58,7 @@ export default function PaginaContribuicoes() {
           {lista.map((l) => (
             <li key={l.id} className="grid gap-3 border-t border-linha py-5 md:grid-cols-[1fr_1.4fr] md:items-center md:gap-10">
               <div className="flex items-baseline justify-between gap-3">
-                {l.href ? <Link href={l.href} className="text-lg font-semibold hover:text-violeta">{l.nome}</Link> : <span className="text-lg font-semibold">{l.nome}</span>}
+                {l.href ? <Link href={l.href} className="text-lg font-semibold hover:text-destaque">{l.nome}</Link> : <span className="text-lg font-semibold">{l.nome}</span>}
                 <span className="text-sm whitespace-nowrap text-suave">
                   {l.commits > 0 && `${l.commits} commits`}{l.commits > 0 && l.prs > 0 && ", "}{l.prs > 0 && `${l.prs} PRs`}
                 </span>

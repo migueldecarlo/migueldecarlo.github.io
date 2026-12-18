@@ -1,6 +1,6 @@
 import { nivel, semanas } from "@/lib/contribuicoes";
 
-const CORES = ["#211d33", "#3b2a7a", "#5a3fc0", "#7d5cf2", "#b3a0ff"];
+const CORES = ["#2a1c1d", "#6b1a24", "#a3202f", "#e03346", "#ff9ea2"];
 const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 
 /** Calendário de contribuições, um quadrado por dia, nos tons de roxo do site. */

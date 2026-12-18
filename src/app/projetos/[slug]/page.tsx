@@ -30,7 +30,7 @@ export default async function PaginaProjeto({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl px-5 pt-10 md:px-8">
-      <Link href="/projetos/" className="text-suave hover:text-violeta">Todos os projetos</Link>
+      <Link href="/projetos/" className="text-suave hover:text-destaque">Todos os projetos</Link>
       <div className="mt-6 flex flex-wrap items-center gap-6">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={p.logo} alt={`Logo do ${p.nome}`} width={96} height={96} className="h-20 w-20 rounded-3xl md:h-24 md:w-24" />
@@ -49,14 +49,14 @@ export default async function PaginaProjeto({ params }: Props) {
       {p.links.length > 0 && (
         <div className="mt-6 flex flex-wrap gap-3">
           {p.links.map((l) => (
-            <a key={l.url} href={l.url} className="rounded-full bg-botao px-6 py-3 font-medium text-white hover:bg-violeta hover:text-papel">{l.rotulo}</a>
+            <a key={l.url} href={l.url} className="rounded-full bg-botao px-6 py-3 font-medium text-white hover:bg-destaque hover:text-papel">{l.rotulo}</a>
           ))}
         </div>
       )}
 
       <div className="mt-16 grid gap-14 lg:grid-cols-[1fr_300px]">
         <article className="max-w-[68ch] text-lg leading-relaxed">
-          {p.observacao && <p className="rounded-2xl bg-violeta-claro px-5 py-4 text-base">{p.observacao}</p>}
+          {p.observacao && <p className="rounded-2xl bg-destaque-fundo px-5 py-4 text-base">{p.observacao}</p>}
 
           <h2 className="titulo mt-12 text-3xl">O problema</h2>
           <p className="mt-4">{p.problema}</p>
@@ -88,7 +88,7 @@ export default async function PaginaProjeto({ params }: Props) {
                 const t = tecnologia(s);
                 return t ? (
                   <li key={s}>
-                    <Link href={`/stack/${s}/`} className="flex items-center gap-3 hover:text-violeta">
+                    <Link href={`/stack/${s}/`} className="flex items-center gap-3 hover:text-destaque">
                       <IconeTec tec={t} tamanho={30} /> {t.nome}
                     </Link>
                   </li>

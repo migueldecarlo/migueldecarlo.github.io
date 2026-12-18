@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
-/* Tema escuro próprio: noite índigo, texto lilás claro e o roxo do .NET como destaque */
+/* Tema escuro próprio: fundo quase preto puxado para o vinho, texto claro e vermelho como destaque */
 @theme inline {
-  --color-papel: #0d0b17;
-  --color-papel-2: #1c1830;
-  --color-cartao: #15121f;
-  --color-tinta: #eeebf8;
-  --color-suave: #a7a1c4;
-  --color-linha: #2a2640;
-  --color-violeta: #9d85ff;
-  --color-botao: #6845f0;
-  --color-violeta-claro: #221b42;
-  --color-noite: #120f1f;
+  --color-papel: #100c0d;
+  --color-papel-2: #221617;
+  --color-cartao: #181213;
+  --color-tinta: #f6eeee;
+  --color-suave: #bba7a8;
+  --color-linha: #302223;
+  --color-destaque: #ff6b70;
+  --color-botao: #d7263d;
+  --color-destaque-fundo: #3a1419;
+  --color-noite: #140d0e;
   --font-display: var(--font-bricolage);
   --font-sans: var(--font-instrument);
   --font-mono: var(--font-jetbrains);
@@ -36,7 +36,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-violeta);
+  outline: 2px solid var(--color-destaque);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -63,7 +63,7 @@ body {
   width: 0.5em;
   height: 0.5em;
   border-radius: 2px;
-  background: var(--color-violeta);
+  background: var(--color-destaque);
 }
 
 @media (prefers-reduced-motion: reduce) {

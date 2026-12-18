@@ -9,14 +9,14 @@ import { fonte, largura, quebrar, texto } from "./texto-svg.mjs";
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
 const C = {
-  fundo: "#0d0b17",
-  cartao: "#15121f",
-  linha: "#2a2640",
-  texto: "#eeebf8",
-  suave: "#a7a1c4",
-  violeta: "#9d85ff",
-  botao: "#6845f0",
-  chave: "#c4b5ff",
+  fundo: "#100c0d",
+  cartao: "#181213",
+  linha: "#302223",
+  texto: "#f6eeee",
+  suave: "#bba7a8",
+  destaque: "#ff6b70",
+  botao: "#d7263d",
+  chave: "#ffb3b5",
   string: "#b9f5c8",
   verde: "#5ee08a",
 };
@@ -42,7 +42,7 @@ const dados = JSON.parse(readFileSync(join(raiz, "src/data/contribuicoes.json"),
   const DESDE = primeiroMes > umAno ? primeiroMes : umAno;
 
   const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
-  const CORES = ["#211d33", "#3b2a7a", "#5a3fc0", "#7d5cf2", "#b3a0ff"];
+  const CORES = ["#2a1c1d", "#6b1a24", "#a3202f", "#e03346", "#ff9ea2"];
   const nivel = (n) => (n === 0 ? 0 : n <= 2 ? 1 : n <= 5 ? 2 : n <= 10 ? 3 : 4);
   const inicio = new Date(`${DESDE}T00:00:00Z`);
   inicio.setUTCDate(inicio.getUTCDate() - inicio.getUTCDay());
@@ -82,7 +82,7 @@ const dados = JSON.parse(readFileSync(join(raiz, "src/data/contribuicoes.json"),
     abasSvg +=
       `<rect x="${r(x)}" y="26" width="${w}" height="40" rx="20" fill="${cheia ? C.botao : C.fundo}" stroke="${cheia ? C.botao : C.linha}" stroke-width="1.5"/>` +
       texto(fonte.titulo, num, x + 16, 52, 17, "#ffffff") +
-      texto(fonte.texto, rot, x + 16 + wNum, 51, 14, cheia ? "#e4ddff" : C.suave);
+      texto(fonte.texto, rot, x + 16 + wNum, 51, 14, cheia ? "#ffe1e2" : C.suave);
     x += w + 10;
   }
   const [a, m, dd] = hoje.split("-");
@@ -112,7 +112,7 @@ if (destino) {
     // Sem foto (ela já aparece no avatar do perfil): no lugar, um trecho de C# com o que eu faço.
     const T = 15, LH = 25, X0 = 532, Y0 = 82;
     const tokens = [
-      [["var ", "#c4b5ff"], ["miguel", C.texto], [" = ", C.suave], ["new ", "#c4b5ff"], ["Dev", "#5ee0c8"], ["()", C.suave]],
+      [["var ", "#ffb3b5"], ["miguel", C.texto], [" = ", C.suave], ["new ", "#ffb3b5"], ["Dev", "#5ee0c8"], ["()", C.suave]],
       [["{", C.suave]],
       [["  Stack", C.texto], [" = ", C.suave], ["\".NET\"", C.string], [",", C.suave]],
       [["  Banco", C.texto], [" = ", C.suave], ["\"SQL Server\"", C.string], [",", C.suave]],
@@ -126,12 +126,12 @@ if (destino) {
       for (const [s, cor] of linha) { codigo += texto(fonte.mono, s, x, Y0 + i * LH, T, cor); x += largura(fonte.mono, s, T); }
     });
     const corpo =
-      `<defs><radialGradient id="g" cx=".85" cy=".5" r=".6"><stop offset="0" stop-color="#6845f0" stop-opacity=".35"/><stop offset="1" stop-color="#6845f0" stop-opacity="0"/></radialGradient></defs>` +
+      `<defs><radialGradient id="g" cx=".85" cy=".5" r=".6"><stop offset="0" stop-color="#d7263d" stop-opacity=".35"/><stop offset="1" stop-color="#d7263d" stop-opacity="0"/></radialGradient></defs>` +
       `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="24" fill="${C.cartao}" stroke="${C.linha}"/>` +
       `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="24" fill="url(#g)"/>` +
       texto(fonte.textoMedio, "Olá, eu sou o", 44, 70, 18, C.suave) +
       texto(fonte.titulo, "Miguel de Carlo Gomes", 42, 120, 40, C.texto, { espaco: -0.035 }) +
-      texto(fonte.tituloMedio, "Desenvolvedor back-end .NET", 44, 160, 24, C.violeta, { espaco: -0.02 }) +
+      texto(fonte.tituloMedio, "Desenvolvedor back-end .NET", 44, 160, 24, C.destaque, { espaco: -0.02 }) +
       texto(fonte.texto, "Estagiário no BNE  •  ADS na UTP  •  Curitiba", 44, 200, 15, C.suave) +
       codigo;
     salvar("banner.svg", svg(W, H, corpo, "Miguel de Carlo Gomes, desenvolvedor back-end .NET"));
@@ -184,9 +184,9 @@ if (destino) {
       `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="20" fill="${C.cartao}" stroke="${C.linha}"/>` +
       `<clipPath id="l${nome}"><rect x="28" y="28" width="56" height="56" rx="14"/></clipPath>` +
       `<image href="data:image/png;base64,${img}" x="28" y="28" width="56" height="56" clip-path="url(#l${nome})"/>` +
-      texto(fonte.textoMedio, tipo, 100, 48, 13, C.violeta) +
+      texto(fonte.textoMedio, tipo, 100, 48, 13, C.destaque) +
       texto(fonte.titulo, titulo, 99, 80, 30, C.texto, { espaco: -0.03 }) +
-      linhas.map((l, i) => texto(fonte.texto, l, 28, 120 + i * 21, 15, "#cfcae6")).join("") +
+      linhas.map((l, i) => texto(fonte.texto, l, 28, 120 + i * 21, 15, "#e6d4d5")).join("") +
       chips;
     salvar(`projetos/${nome}.svg`, svg(W, H, corpo, `${titulo}: ${descricao}`));
   };

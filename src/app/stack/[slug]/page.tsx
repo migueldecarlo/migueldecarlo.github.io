@@ -25,7 +25,7 @@ export default async function PaginaTecnologia({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl px-5 pt-10 md:px-8">
-      <Link href="/stack/" className="text-suave hover:text-violeta">Toda a stack</Link>
+      <Link href="/stack/" className="text-suave hover:text-destaque">Toda a stack</Link>
 
       <div className="mt-8 flex flex-wrap items-center gap-6">
         <IconeTec tec={t} tamanho={96} />
@@ -59,7 +59,7 @@ export default async function PaginaTecnologia({ params }: Props) {
           <ul className="mt-4 flex flex-wrap gap-3">
             {vizinhas.map((x) => (
               <li key={x.slug}>
-                <Link href={`/stack/${x.slug}/`} className="flex items-center gap-2 rounded-full bg-cartao py-1.5 pr-4 pl-1.5 hover:text-violeta">
+                <Link href={`/stack/${x.slug}/`} className="flex items-center gap-2 rounded-full bg-cartao py-1.5 pr-4 pl-1.5 hover:text-destaque">
                   <IconeTec tec={x} tamanho={28} /> {x.nome}
                 </Link>
               </li>

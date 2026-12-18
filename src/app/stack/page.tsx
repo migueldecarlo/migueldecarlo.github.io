@@ -19,10 +19,10 @@ export default function PaginaStack() {
             <ul className="grid gap-3 sm:grid-cols-2">
               {stack.filter((t) => t.categoria === c).map((t) => (
                 <li key={t.slug}>
-                  <Link href={`/stack/${t.slug}/`} className="group flex h-full gap-4 rounded-2xl bg-cartao p-5 ring-1 ring-transparent hover:ring-violeta">
+                  <Link href={`/stack/${t.slug}/`} className="group flex h-full gap-4 rounded-2xl bg-cartao p-5 ring-1 ring-transparent hover:ring-destaque">
                     <IconeTec tec={t} tamanho={48} />
                     <div className="min-w-0">
-                      <p className="text-lg font-semibold group-hover:text-violeta">{t.nome}</p>
+                      <p className="text-lg font-semibold group-hover:text-destaque">{t.nome}</p>
                       <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-suave">{t.oQueE}</p>
                     </div>
                   </Link>

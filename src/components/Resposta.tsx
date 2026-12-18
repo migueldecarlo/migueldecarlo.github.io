@@ -29,7 +29,7 @@ function Valor({ v, nivel }: { v: Json; nivel: number }) {
       {"{\n"}
       {chaves.map(([k, x], i) => (
         <span key={k}>
-          {pad}<span className="text-[#c4b5ff]">&quot;{k}&quot;</span>: <Valor v={x} nivel={nivel + 1} />{i < chaves.length - 1 && ","}{"\n"}
+          {pad}<span className="text-[#ffb3b5]">&quot;{k}&quot;</span>: <Valor v={x} nivel={nivel + 1} />{i < chaves.length - 1 && ","}{"\n"}
         </span>
       ))}
       {fim}{"}"}
@@ -42,7 +42,7 @@ export function Resposta({ rotas }: { rotas: { caminho: string; corpo: Json }[] 
   const [atual, setAtual] = useState(0);
   const rota = rotas[atual];
   return (
-    <div className="overflow-hidden rounded-2xl bg-noite ring-1 ring-linha text-[13.5px] text-[#e4e0f5] shadow-[0_30px_80px_-30px_rgb(104_69_240/0.45)]">
+    <div className="overflow-hidden rounded-2xl bg-noite ring-1 ring-linha text-[13.5px] text-[#f3e5e5] shadow-[0_30px_80px_-30px_rgb(215_38_61/0.4)]">
       <div role="tablist" aria-label="Rotas" className="flex flex-wrap gap-1 border-b border-white/10 p-2">
         {rotas.map((r, i) => (
           <button
@@ -50,13 +50,13 @@ export function Resposta({ rotas }: { rotas: { caminho: string; corpo: Json }[] 
             role="tab"
             aria-selected={i === atual}
             onClick={() => setAtual(i)}
-            className={`rounded-lg px-2.5 py-1.5 font-mono text-[12.5px] transition-colors ${i === atual ? "bg-botao text-white" : "text-[#a39dc2] hover:bg-cartao/5 hover:text-white"}`}
+            className={`rounded-lg px-2.5 py-1.5 font-mono text-[12.5px] transition-colors ${i === atual ? "bg-botao text-white" : "text-[#b8a4a5] hover:bg-cartao/5 hover:text-white"}`}
           >
             <span className="opacity-70">GET</span> {r.caminho}
           </button>
         ))}
       </div>
-      <div className="flex items-center gap-2 px-5 pt-4 font-mono text-xs text-[#a39dc2]">
+      <div className="flex items-center gap-2 px-5 pt-4 font-mono text-xs text-[#b8a4a5]">
         <span className="h-2 w-2 rounded-full bg-[#5ee08a]" aria-hidden /> 200 OK
       </div>
       <pre key={rota.caminho} className="animate-[aparecer_.35s_ease-out] overflow-x-auto px-5 pt-3 pb-6 font-mono leading-relaxed">

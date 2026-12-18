@@ -17,7 +17,7 @@ export default function Inicio() {
         <div>
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={perfil.avatar} alt={`Foto de ${perfil.nome}`} width={56} height={56} className="h-14 w-14 rounded-full ring-4 ring-violeta-claro" />
+            <img src={perfil.avatar} alt={`Foto de ${perfil.nome}`} width={56} height={56} className="h-14 w-14 rounded-full ring-4 ring-destaque-fundo" />
             <p className="text-suave">Olá, eu sou o Miguel. Moro em {perfil.cidade}.</p>
           </div>
           <h1 className="titulo mt-7 text-[clamp(3rem,7vw,5.6rem)]">
@@ -25,7 +25,7 @@ export default function Inicio() {
           </h1>
           <p className="mt-7 max-w-xl text-xl leading-relaxed text-suave">{perfil.resumo}</p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link href="/projetos/" className="rounded-full bg-botao px-6 py-3 font-medium text-white hover:bg-violeta hover:text-papel">Ver projetos</Link>
+            <Link href="/projetos/" className="rounded-full bg-botao px-6 py-3 font-medium text-white hover:bg-destaque hover:text-papel">Ver projetos</Link>
             <a href={perfil.linkedin} className="rounded-full border border-linha bg-cartao px-6 py-3 font-medium hover:border-tinta">LinkedIn</a>
             <a href={perfil.github} className="rounded-full border border-linha bg-cartao px-6 py-3 font-medium hover:border-tinta">GitHub</a>
           </div>
@@ -45,7 +45,7 @@ export default function Inicio() {
               <p className="mt-4">
                 Trabalho no <strong>MoveOn</strong>, o sistema de gestão de pessoas da empresa, entregando cada funcionalidade da API em C# até a tela em Next.js.
               </p>
-              <Link href="/projetos/moveon/" className="mt-6 inline-block font-medium text-violeta underline underline-offset-4 hover:text-tinta">
+              <Link href="/projetos/moveon/" className="mt-6 inline-block font-medium text-destaque underline underline-offset-4 hover:text-tinta">
                 Ver a página do MoveOn
               </Link>
             </div>
@@ -75,7 +75,7 @@ export default function Inicio() {
       <section className="pt-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="titulo text-4xl md:text-5xl">Stack</h2>
-          <Link href="/stack/" className="font-medium text-violeta underline underline-offset-4 hover:text-tinta">O que eu faço com cada uma</Link>
+          <Link href="/stack/" className="font-medium text-destaque underline underline-offset-4 hover:text-tinta">O que eu faço com cada uma</Link>
         </div>
         <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {categorias.map((c) => (
@@ -84,7 +84,7 @@ export default function Inicio() {
               <ul className="mt-4 space-y-3">
                 {stack.filter((t) => t.categoria === c).map((t) => (
                   <li key={t.slug}>
-                    <Link href={`/stack/${t.slug}/`} className="flex items-center gap-3 hover:text-violeta">
+                    <Link href={`/stack/${t.slug}/`} className="flex items-center gap-3 hover:text-destaque">
                       <IconeTec tec={t} tamanho={34} />
                       {t.nome}
                     </Link>
@@ -105,7 +105,7 @@ export default function Inicio() {
         <div className="mt-8">
           <ContribuicoesAoVivo />
         </div>
-        <Link href="/contribuicoes/" className="mt-5 inline-block font-medium text-violeta underline underline-offset-4 hover:text-tinta">
+        <Link href="/contribuicoes/" className="mt-5 inline-block font-medium text-destaque underline underline-offset-4 hover:text-tinta">
           Ver por projeto e por mês
         </Link>
       </section>
