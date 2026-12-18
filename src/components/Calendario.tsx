@@ -3,7 +3,7 @@ import { nivel, semanas } from "@/lib/contribuicoes";
 const CORES = ["#2a1c1d", "#6b1a24", "#a3202f", "#e03346", "#ff9ea2"];
 const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 
-/** Calendário de contribuições, um quadrado por dia, nos tons de roxo do site. */
+/** Calendário de contribuições, um quadrado por dia, nos tons de vermelho do site. */
 export function Calendario({ dias, de, ate }: { dias: Record<string, number>; de: string; ate: string }) {
   const cols = semanas(dias, de, ate);
   // Rótulo do mês só na primeira semana em que ele aparece.

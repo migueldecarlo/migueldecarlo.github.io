@@ -181,7 +181,7 @@ export const projetos: Projeto[] = [
   {
     slug: "portfolio",
     nome: "migueldecarlogomes.github.io",
-    logo: "/projetos/portfolio.svg",
+    logo: "/projetos/portfolio.svg?v=2",
     visibilidade: "Público",
     tipo: "Projeto pessoal · site",
     periodo: "dez. 2026",
