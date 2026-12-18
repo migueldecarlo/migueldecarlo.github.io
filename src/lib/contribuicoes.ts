@@ -7,11 +7,13 @@ export const contribuicoes = dados;
 type ProjetoContrib = { commits: number; prs: number; porMes: Record<string, number> };
 export const projetosContrib = dados.projetos as Record<string, ProjetoContrib>;
 
-const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+const MESES_PT = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+const MESES_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-export const nomeMes = (aaaaMm: string) => {
+export const nomeMes = (aaaaMm: string, idioma: "pt" | "en" = "pt") => {
   const [a, m] = aaaaMm.split("-").map(Number);
-  return `${MESES[m - 1]}/${String(a).slice(2)}`;
+  const meses = idioma === "en" ? MESES_EN : MESES_PT;
+  return `${meses[m - 1]}/${String(a).slice(2)}`;
 };
 
 const iso = (d: Date) => d.toISOString().slice(0, 10);

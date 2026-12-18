@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useIdioma } from "@/components/Idioma";
 
 export type Json = string | number | boolean | Json[] | { [k: string]: Json };
 
@@ -39,11 +40,12 @@ function Valor({ v, nivel }: { v: Json; nivel: number }) {
 
 /** Uma "API" de mentira com três rotas que descrevem quem eu sou. */
 export function Resposta({ rotas }: { rotas: { caminho: string; corpo: Json }[] }) {
+  const { idioma } = useIdioma();
   const [atual, setAtual] = useState(0);
-  const rota = rotas[atual];
+  const rota = rotas[atual] ?? rotas[0];
   return (
     <div className="overflow-hidden rounded-2xl bg-noite ring-1 ring-linha text-[13.5px] text-[#f3e5e5] shadow-[0_30px_80px_-30px_rgb(215_38_61/0.4)]">
-      <div role="tablist" aria-label="Rotas" className="flex flex-wrap gap-1 border-b border-white/10 p-2">
+      <div role="tablist" aria-label={idioma === "en" ? "Routes" : "Rotas"} className="flex flex-wrap gap-1 border-b border-white/10 p-2">
         {rotas.map((r, i) => (
           <button
             key={r.caminho}
