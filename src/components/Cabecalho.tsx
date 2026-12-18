@@ -17,11 +17,11 @@ export function Cabecalho() {
   return (
     <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-5 md:px-8">
       {naHome ? (
-        <a href={perfil.github} title="Voltar para o GitHub" className="titulo text-2xl transition hover:opacity-85">
+        <a href={perfil.github} className="titulo text-2xl">
           Miguel<span className="text-destaque">.</span>
         </a>
       ) : (
-        <Link href="/" title="Voltar para o início" className="titulo text-2xl transition hover:opacity-85">
+        <Link href="/" className="titulo text-2xl">
           Miguel<span className="text-destaque">.</span>
         </Link>
       )}
