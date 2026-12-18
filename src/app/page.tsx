@@ -16,8 +16,14 @@ export default function Inicio() {
       <section className="grid items-center gap-12 pt-10 pb-20 md:pt-16 lg:grid-cols-[1fr_500px] lg:gap-12">
         <div>
           <div className="flex items-center gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={perfil.avatar} alt={`Foto de ${perfil.nome}`} width={56} height={56} className="h-14 w-14 rounded-full ring-4 ring-destaque-fundo" />
+            <a
+              href={perfil.github}
+              title="Voltar para o GitHub"
+              className="shrink-0 rounded-full ring-4 ring-destaque-fundo transition hover:ring-destaque"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={perfil.avatar} alt={`Foto de ${perfil.nome}`} width={56} height={56} className="h-14 w-14 rounded-full" />
+            </a>
             <p className="text-suave">Olá, eu sou o Miguel. Moro em {perfil.cidade}.</p>
           </div>
           <h1 className="titulo mt-7 text-[clamp(3rem,7vw,5.6rem)]">
