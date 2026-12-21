@@ -159,11 +159,11 @@ export const projetosEn: Record<string, ProjetoTraducao> = {
   snackpay: {
     tipo: "Internship at BNE · internal system · team project",
     periodo: "Jun 2026 – Oct 2026",
-    resumo: "Self-service snack kiosk for BNE employees: buy snacks and drinks with Pix, facial recognition on a tablet, and inventory tracking.",
+    resumo: "Self-service snack fridge for BNE employees: people identify themselves by face on a tablet, pay via Pix, and the system tracks inventory.",
     problema:
       "Employees buy snacks at the office, so the company needed an effortless way to identify buyers, collect payments, and track stock. With SnackPay, people identify themselves, pick snacks, and pay via Pix while admins monitor inventory, users, and statements.",
     solucao: [
-      "Team project built during Escola de TI BNE. I worked across both the API and UI, focusing on authentication, facial recognition, and the checkout flow.",
+      "Team project built during Escola de TI BNE. I built the facial recognition together with the team and also worked on the API and UI for sign-in and the checkout flow.",
     ],
     areas: [
       {
