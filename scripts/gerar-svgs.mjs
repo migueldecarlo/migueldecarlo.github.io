@@ -190,6 +190,13 @@ if (destino) {
       chips;
     salvar(`projetos/${nome}.svg`, svg(W, H, corpo, `${titulo}: ${descricao}`));
   };
+  cartao("expense-tracker", {
+    logo: "projetos/expense-tracker.png",
+    tipo: "Projeto pessoal · público",
+    titulo: "Expense Tracker API",
+    descricao: "API de controle de gastos com testes xUnit, stored procedure com Dapper, Docker e CI.",
+    techs: [["C#", "#a179dc"], ["ASP.NET Core", "#7b61ff"], ["SQL Server", "#cc2927"]],
+  });
   cartao("bardie", {
     logo: "projetos/bardie.png",
     tipo: "Projeto pessoal",

@@ -38,10 +38,11 @@ export const rotasApi: { caminho: string; corpo: Json }[] = [
   {
     caminho: "/miguel/stack",
     corpo: {
-      backend: ["C#", ".NET", "ASP.NET Core", "EF Core", "Node.js"],
+      backend: ["C#", ".NET", "ASP.NET Core", "EF Core", "Dapper", "Node.js"],
       banco: ["SQL Server", "PostgreSQL"],
       frontend: ["Next.js", "React", "TypeScript"],
-      ferramentas: ["Git", "Azure DevOps", "GitHub Actions"],
+      testes: ["xUnit", "Testcontainers"],
+      ferramentas: ["Git", "Docker", "Azure DevOps", "GitHub Actions"],
     },
   },
   {

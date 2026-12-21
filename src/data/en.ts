@@ -31,10 +31,11 @@ export const rotasApiEn: { caminho: string; corpo: Json }[] = [
   {
     caminho: "/miguel/stack",
     corpo: {
-      backend: ["C#", ".NET", "ASP.NET Core", "EF Core", "Node.js"],
+      backend: ["C#", ".NET", "ASP.NET Core", "EF Core", "Dapper", "Node.js"],
       database: ["SQL Server", "PostgreSQL"],
       frontend: ["Next.js", "React", "TypeScript"],
-      tools: ["Git", "Azure DevOps", "GitHub Actions"],
+      testing: ["xUnit", "Testcontainers"],
+      tools: ["Git", "Docker", "Azure DevOps", "GitHub Actions"],
     },
   },
   {
@@ -68,6 +69,29 @@ type ProjetoTraducao = {
 };
 
 export const projetosEn: Record<string, ProjetoTraducao> = {
+  "expense-tracker": {
+    tipo: "Personal project · API",
+    periodo: "Dec 2026",
+    resumo: "Expense tracking REST API in C# and .NET: transactions, monthly budgets, and reports, with tests, Docker, and CI.",
+    problema:
+      "The code I write at my internship belongs to the company and can't be shown. I wanted a public C# and .NET project that shows the stack job posts ask for: API, database, tests, Docker, and CI. The theme is personal expense tracking.",
+    solucao: [
+      "Categories, expenses, and income, with filters by date range, category, and type, plus paging.",
+      "Monthly budget per category: the report shows the balance and warns when spending passes 80% or goes over the limit.",
+      "Month-by-month yearly summary and a ranking of the categories that spent the most in a period.",
+      "16 endpoints, with errors in the standard ProblemDetails format and interactive docs (OpenAPI and Scalar).",
+    ],
+    destaquesTecnicos: [
+      "ASP.NET Core Web API on .NET 10 with Entity Framework Core and SQL Server, in layers: controllers, services with the business rules, and data access.",
+      "LINQ queries with GroupBy and filters, which EF Core turns into a GROUP BY in the database.",
+      "T-SQL stored procedure (CTE, RANK, and SUM OVER), created by an EF Core migration and called with Dapper. The README explains when to use each one.",
+      "42 xUnit tests: unit tests and integration tests that start the API with WebApplicationFactory against a real SQL Server in a container (Testcontainers).",
+      "Dockerfile and docker compose (API and SQL Server with one command), and GitHub Actions that runs the tests, publishes the image to ghcr.io, and the docs to GitHub Pages.",
+    ],
+    links: ["Source code", "API docs"],
+    observacao:
+      "To try it, run docker compose up --build and open localhost:8080. The published docs show every endpoint. Built with Claude Code as a pair-programming partner.",
+  },
   bardie: {
     tipo: "Personal project · app",
     periodo: "Dec 2026 – present",
@@ -233,6 +257,7 @@ export const stackEn: Record<string, TecnologiaTraducao> = {
       "My daily driver at my internship: business rules, services, and controllers for the MoveOn API.",
       "Write domain validations such as org-chart cycle prevention and duplicate detection during bulk imports.",
       "Started with desk-checking exercises and the Marmitech API before joining the internship.",
+      "In Expense Tracker API, a public project of mine, I wrote the budget and report rules and the xUnit tests.",
     ],
   },
   dotnet: {
@@ -243,6 +268,7 @@ export const stackEn: Record<string, TecnologiaTraducao> = {
       "Work with .NET 8 on the MoveOn API.",
       "Use dependency injection to organize services such as People Analytics and JWT handling.",
       "Use ecosystem libraries like AutoMapper (mapping between entities and DTOs) and CsvHelper (parsing CSV spreadsheets).",
+      "Expense Tracker API runs on .NET 10, with dependency injection, Dapper, and tests with xUnit and Testcontainers.",
     ],
   },
   "aspnet-core": {
@@ -253,6 +279,7 @@ export const stackEn: Record<string, TecnologiaTraducao> = {
       "Build REST endpoints for MoveOn: employees, teams, org chart, bulk imports, turnover, and rehires.",
       "Work with JWT authentication and role-based permissions (Master, Admin, HR Admin).",
       "Helped standardize API error responses and harden endpoint security.",
+      "In Expense Tracker API, I built 16 endpoints with controllers, input validation, ProblemDetails errors, and OpenAPI docs.",
     ],
   },
   "entity-framework": {
@@ -263,6 +290,7 @@ export const stackEn: Record<string, TecnologiaTraducao> = {
       "Model MoveOn entities and relationships (employees, teams, direct managers, business units, contract history).",
       "Fixed a 500 error in team listings by disabling change tracking on read-only queries.",
       "Resolved foreign key violations when unlinking managers from teams.",
+      "In Expense Tracker API, I use migrations and LINQ queries with GroupBy and filters, which EF Core turns into a GROUP BY in the database.",
     ],
   },
   nodejs: {
@@ -285,6 +313,7 @@ export const stackEn: Record<string, TecnologiaTraducao> = {
       "Powers MoveOn: employees, teams, role changes, and contract history.",
       "Fixed a SqlDateTime overflow bug during bulk imports of offboarded employees.",
       "Maintain referential integrity when creating, transferring, and offboarding employees.",
+      "In Expense Tracker API, I wrote a T-SQL stored procedure (CTE, RANK, and SUM OVER), created by a migration and called with Dapper.",
     ],
   },
   postgresql: {
@@ -350,6 +379,7 @@ export const stackEn: Record<string, TecnologiaTraducao> = {
     comoUso: [
       "Follow a develop → main branching workflow at my internship and on Bardie.",
       "Use structured commit prefixes by type and layer, such as FEAT[BE] and FIX[FE].",
+      "I keep Expense Tracker API public on GitHub, with commit history and CI.",
     ],
   },
   "github-actions": {
@@ -359,6 +389,7 @@ export const stackEn: Record<string, TecnologiaTraducao> = {
     comoUso: [
       "In Bardie, every push runs type-checking, linting, formatting checks, database tests, and the web build.",
       "A separate scheduled workflow backs up the database automatically.",
+      "In Expense Tracker API, every push runs the tests against SQL Server in a container, publishes the Docker image to ghcr.io, and the docs to GitHub Pages.",
     ],
   },
   "claude-code": {

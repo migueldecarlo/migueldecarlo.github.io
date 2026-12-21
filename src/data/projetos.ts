@@ -21,6 +21,38 @@ export type Projeto = {
 
 export const projetos: Projeto[] = [
   {
+    slug: "expense-tracker",
+    nome: "Expense Tracker API",
+    logo: "/projetos/expense-tracker.svg",
+    visibilidade: "Público",
+    tipo: "Projeto pessoal · API",
+    periodo: "dez. 2026",
+    resumo: "API REST de controle de gastos em C# e .NET: lançamentos, orçamento do mês e relatórios, com testes, Docker e CI.",
+    topicos: ["csharp", "dotnet", "aspnet-core", "ef-core", "sql-server", "dapper", "xunit", "docker"],
+    problema:
+      "O código que escrevo no estágio é da empresa e não pode ser mostrado. Eu queria um projeto público em C# e .NET que mostrasse a stack que as vagas pedem: API, banco, testes, Docker e CI. O tema é um controle de gastos pessoais.",
+    solucao: [
+      "Cadastro de categorias, gastos e receitas, com filtro por período, categoria e tipo, e paginação.",
+      "Orçamento por categoria no mês: o relatório mostra o saldo e avisa quando o gasto passa de 80% ou estoura o limite.",
+      "Resumo do ano mês a mês e ranking das categorias que mais gastaram num período.",
+      "16 endpoints, com erros no formato padrão ProblemDetails e documentação interativa (OpenAPI e Scalar).",
+    ],
+    destaquesTecnicos: [
+      "ASP.NET Core Web API em .NET 10 com Entity Framework Core e SQL Server, em camadas: controllers, services com as regras e acesso ao banco.",
+      "Consultas em LINQ com GroupBy e filtros, que o EF Core transforma em GROUP BY no banco.",
+      "Stored procedure em T-SQL (CTE, RANK e SUM OVER), criada por migration do EF Core e chamada com Dapper. O README explica quando usar cada um.",
+      "42 testes com xUnit: de unidade e de integração, que sobem a API com WebApplicationFactory contra um SQL Server real em container (Testcontainers).",
+      "Dockerfile e docker compose (API e SQL Server com um comando) e GitHub Actions que roda os testes, publica a imagem no ghcr.io e a documentação no GitHub Pages.",
+    ],
+    stack: ["csharp", "dotnet", "aspnet-core", "entity-framework", "sql-server", "github-actions", "git", "claude-code"],
+    links: [
+      { rotulo: "Código", url: "https://github.com/migueldecarlogomes/expense-tracker-api" },
+      { rotulo: "Documentação da API", url: "https://migueldecarlogomes.github.io/expense-tracker-api/" },
+    ],
+    observacao:
+      "Para testar, basta rodar docker compose up --build e abrir localhost:8080. A documentação publicada mostra todos os endpoints. Desenvolvido com o Claude Code como par de programação.",
+  },
+  {
     slug: "bardie",
     nome: "Bardie",
     logo: "/projetos/bardie.png",

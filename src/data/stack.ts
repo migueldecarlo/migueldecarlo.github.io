@@ -29,8 +29,9 @@ export const stack: Tecnologia[] = [
       "É a linguagem do meu dia a dia no estágio: regras de negócio, serviços e controllers da API do MoveOn.",
       "Escrevo validações de domínio, como a prevenção de ciclos na hierarquia do organograma e a detecção de duplicados na importação em lote.",
       "Comecei com exercícios de teste de mesa e com a API do Marmitech antes do estágio.",
+      "No Expense Tracker API, um projeto público meu, escrevi as regras de orçamento e de relatórios e os testes em xUnit.",
     ],
-    projetos: ["moveon"],
+    projetos: ["expense-tracker", "moveon"],
   },
   {
     slug: "dotnet",
@@ -45,8 +46,9 @@ export const stack: Tecnologia[] = [
       "Trabalho com .NET 8 na API do MoveOn.",
       "Uso injeção de dependência para organizar serviços, como o de People Analytics e o de JWT.",
       "Uso bibliotecas do ecossistema como AutoMapper (conversão entre entidades e DTOs) e CsvHelper (leitura de planilhas CSV).",
+      "O Expense Tracker API é em .NET 10, com injeção de dependência, Dapper e testes com xUnit e Testcontainers.",
     ],
-    projetos: ["moveon"],
+    projetos: ["expense-tracker", "moveon"],
   },
   {
     slug: "aspnet-core",
@@ -61,8 +63,9 @@ export const stack: Tecnologia[] = [
       "Desenvolvo endpoints REST do MoveOn: colaboradores, equipes, organograma, importação em lote, turnover e readmissão.",
       "Trabalho com autenticação JWT e perfis de permissão (Master, Admin, Admin RH).",
       "Ajudei a padronizar as respostas de erro da API e a reforçar a segurança dos endpoints.",
+      "No Expense Tracker API, fiz 16 endpoints com controllers, validação dos dados, erros em ProblemDetails e documentação OpenAPI.",
     ],
-    projetos: ["moveon"],
+    projetos: ["expense-tracker", "moveon"],
   },
   {
     slug: "entity-framework",
@@ -77,8 +80,9 @@ export const stack: Tecnologia[] = [
       "Modelo entidades e relacionamentos do MoveOn (colaborador, equipe, líder direto, unidade de negócio, histórico contratual).",
       "Corrigi um erro 500 na listagem de equipes desativando o tracking de entidades que não precisavam ser rastreadas.",
       "Resolvi violações de chave estrangeira ao desvincular líderes de equipes.",
+      "No Expense Tracker API, uso migrations e consultas LINQ com GroupBy e filtros, que o EF Core transforma em GROUP BY no banco.",
     ],
-    projetos: ["moveon"],
+    projetos: ["expense-tracker", "moveon"],
   },
   {
     slug: "nodejs",
@@ -111,8 +115,9 @@ export const stack: Tecnologia[] = [
       "É o banco do MoveOn: colaboradores, equipes, movimentações e histórico contratual.",
       "Corrigi um overflow de data (SqlDateTime) na importação em lote de desligados.",
       "Trato integridade entre tabelas na hora de criar, mover e desligar colaboradores.",
+      "No Expense Tracker API, escrevi uma stored procedure em T-SQL (CTE, RANK e SUM OVER), criada por migration e chamada com Dapper.",
     ],
-    projetos: ["moveon"],
+    projetos: ["expense-tracker", "moveon"],
   },
   {
     slug: "postgresql",
@@ -218,8 +223,9 @@ export const stack: Tecnologia[] = [
     comoUso: [
       "Uso o fluxo develop → main no estágio e no Bardie.",
       "Sigo um padrão de mensagens de commit por tipo e camada, como FEAT[BE] e FIX[FE].",
+      "Mantenho o Expense Tracker API público no GitHub, com histórico de commits e CI.",
     ],
-    projetos: ["moveon", "bardie"],
+    projetos: ["expense-tracker", "moveon", "bardie"],
   },
   {
     slug: "github-actions",
@@ -233,8 +239,9 @@ export const stack: Tecnologia[] = [
     comoUso: [
       "No Bardie, cada envio roda checagem de tipos, lint, formatação, testes do banco e o build da versão web.",
       "Outro workflow faz a cópia de segurança do banco.",
+      "No Expense Tracker API, cada envio roda os testes com SQL Server em container, publica a imagem Docker no ghcr.io e a documentação no GitHub Pages.",
     ],
-    projetos: ["bardie"],
+    projetos: ["expense-tracker", "bardie"],
   },
   {
     slug: "claude-code",
@@ -249,7 +256,7 @@ export const stack: Tecnologia[] = [
       "Uso como par de programação e como professor: no Bardie, cada mudança vem com a explicação de como funciona, o conceito por trás e o porquê da escolha.",
       "Crio skills próprias para automatizar tarefas repetidas do meu fluxo de trabalho.",
     ],
-    projetos: ["bardie"],
+    projetos: ["expense-tracker", "bardie"],
   },
   {
     slug: "rider",
