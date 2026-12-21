@@ -133,12 +133,12 @@ export const projetos: Projeto[] = [
     visibilidade: "Interno",
     tipo: "Estágio no BNE · sistema interno · em equipe",
     periodo: "jun. 2026 – out. 2026",
-    resumo: "Lanchonete de autoatendimento dos colaboradores do BNE: compra de salgados, doces e bebidas com Pix, reconhecimento facial num tablet e controle de estoque.",
+    resumo: "Geladeira de lanches de autoatendimento dos colaboradores do BNE: a pessoa se identifica pelo rosto num tablet, paga por Pix e o estoque é controlado pelo sistema.",
     topicos: ["csharp", "dotnet", "aspnet-core", "entity-framework", "sql-server", "nextjs"],
     problema:
       "Os colaboradores compram lanches dentro da empresa, e alguém precisava saber quem comprou, receber o pagamento e cuidar do estoque. No SnackPay a pessoa se identifica, escolhe o lanche e paga por Pix, e o administrador acompanha estoque, usuários e extrato.",
     solucao: [
-      "Projeto feito em equipe na Escola de TI BNE. Eu trabalhei na API e na tela, principalmente no login, no reconhecimento facial e no fluxo de compra.",
+      "Projeto feito em equipe na Escola de TI BNE. Desenvolvi o reconhecimento facial junto com o time e também trabalhei na API e na tela do login e do fluxo de compra.",
     ],
     areas: [
       {
