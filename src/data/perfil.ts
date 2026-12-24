@@ -8,7 +8,7 @@ export const perfil = {
   cidade: "Curitiba, PR",
   email: "migueldecarlogomes22@gmail.com",
   github: "https://github.com/migueldecarlo",
-  linkedin: "https://www.linkedin.com/in/migueldecarlogomes",
+  linkedin: "https://www.linkedin.com/in/migueldecarlo",
   curriculo: "/miguel-de-carlo-gomes-cv.pdf",
   resumo:
     "Desenvolvo APIs em C# e .NET e gosto de entregar a funcionalidade inteira, do banco até a tela. Hoje faço estágio no BNE, onde trabalho no MoveOn, o sistema interno de gestão de pessoas.",
