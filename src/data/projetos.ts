@@ -79,7 +79,7 @@ export const projetos: Projeto[] = [
     ],
     stack: ["nodejs", "typescript", "postgresql", "react-native", "github-actions", "git", "claude-code"],
     links: [
-      { rotulo: "Abrir o app", url: "https://bardie-mu.vercel.app" },
+      { rotulo: "Abrir o app", url: "https://bardie.com.br" },
       { rotulo: "Repositório demonstrativo", url: "https://github.com/migueldecarlo/Bardie" },
     ],
     observacao:
