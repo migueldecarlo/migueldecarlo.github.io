@@ -170,10 +170,12 @@ if (destino) {
     salvar(`rotulos/${nome}.svg`, svg(w, h, corpo, rotulo));
   }
 
-  // Cartões de projeto
-  const cartao = (nome, { logo, tipo, titulo, descricao, techs }) => {
+  // Cartões de projeto, em duas colunas no README. A folga transparente vai só no lado de dentro (e em cima e embaixo),
+  // para separar os cartões sem desalinhar as bordas de fora.
+  const FOLGA = 6;
+  const cartao = (nome, coluna, { logo, tipo, titulo, descricao, techs }) => {
     const img = readFileSync(join(raiz, "public", logo)).toString("base64");
-    const W = 412, H = 206;
+    const W = 412 - FOLGA, H = 206;
     const linhas = quebrar(fonte.texto, descricao, 15, W - 56).slice(0, 2);
     let x = 28, chips = "";
     for (const [t, cor] of techs) {
@@ -188,30 +190,31 @@ if (destino) {
       texto(fonte.titulo, titulo, 99, 80, 30, C.texto, { espaco: -0.03 }) +
       linhas.map((l, i) => texto(fonte.texto, l, 28, 120 + i * 21, 15, "#e6d4d5")).join("") +
       chips;
-    salvar(`projetos/${nome}.svg`, svg(W, H, corpo, `${titulo}: ${descricao}`));
+    const dx = coluna === "direita" ? FOLGA : 0;
+    salvar(`projetos/${nome}.svg`, svg(W + FOLGA, H + 2 * FOLGA, `<g transform="translate(${dx} ${FOLGA})">${corpo}</g>`, `${titulo}: ${descricao}`));
   };
-  cartao("expense-tracker", {
+  cartao("expense-tracker", "esquerda", {
     logo: "projetos/expense-tracker.png",
     tipo: "Projeto pessoal · público",
     titulo: "Expense Tracker API",
     descricao: "API de controle de gastos com testes xUnit, stored procedure com Dapper, Docker e CI.",
     techs: [["C#", "#a179dc"], ["ASP.NET Core", "#7b61ff"], ["SQL Server", "#cc2927"]],
   });
-  cartao("bardie", {
+  cartao("bardie", "direita", {
     logo: "projetos/bardie.png",
     tipo: "Projeto pessoal",
     titulo: "Bardie",
     descricao: "Jogo de rolê: check-in num bar de verdade, partida da noite e pontos pelo que você faz lá.",
     techs: [["Node.js", "#5fa04e"], ["TypeScript", "#3178c6"], ["PostgreSQL", "#4169e1"]],
   });
-  cartao("moveon", {
+  cartao("moveon", "esquerda", {
     logo: "projetos/moveon.png",
     tipo: "Estágio no BNE",
     titulo: "MoveOn",
     descricao: "Gestão de pessoas: organograma, importação em lote, turnover e readmissão, da API até a tela.",
     techs: [["C#", "#a179dc"], ["ASP.NET Core", "#7b61ff"], ["SQL Server", "#cc2927"]],
   });
-  cartao("snackpay", {
+  cartao("snackpay", "direita", {
     logo: "projetos/snackpay.png",
     tipo: "Estágio no BNE · em equipe",
     titulo: "SnackPay",
