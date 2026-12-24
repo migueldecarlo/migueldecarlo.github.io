@@ -38,7 +38,6 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-destaque);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
 .titulo {
@@ -66,10 +65,26 @@ body {
   background: var(--color-destaque);
 }
 
-/* Caixa com rolagem própria (entregas do estágio) */
-.rolagem {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-destaque) var(--color-linha);
+/* Cartão do estágio: preso na tela enquanto a rolagem da página passa os pares de entregas */
+.estagio { --vao: 40px; }
+@media (min-width: 64rem) and (min-height: 31rem) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .estagio-cartao {
+    position: sticky;
+    top: var(--topo, 6rem);
+  }
+  .estagio-espaco { height: var(--extra, 940px); }
+  /* A folga em cima e embaixo é onde o texto some aos poucos, sem apagar nada quando está parado */
+  .estagio-janela {
+    overflow: clip;
+    margin-block: -1.75rem;
+    padding-block: 1.75rem;
+    mask-image: linear-gradient(transparent, black 1.75rem, black calc(100% - 1.75rem), transparent);
+  }
+  /* Todos os pares ocupam a mesma célula: a altura é a do maior e o deslocamento separa um do outro */
+  .estagio-pagina {
+    grid-area: 1 / 1;
+    transform: translateY(calc(var(--i) * (100% + var(--vao)) - var(--rolado, 0px)));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

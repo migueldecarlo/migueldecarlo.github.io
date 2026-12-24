@@ -50,6 +50,9 @@ export default function Inicio() {
             <Link href="/projetos/" className="rounded-full bg-botao px-6 py-3 font-medium text-white hover:bg-destaque hover:text-papel">
               {en ? "View projects" : "Ver projetos"}
             </Link>
+            <a href={en ? perfilEn.curriculo : perfil.curriculo} className="rounded-full border border-linha bg-cartao px-6 py-3 font-medium hover:border-tinta">
+              {en ? "Resume" : "Currículo"}
+            </a>
             <a href={perfil.linkedin} className="rounded-full border border-linha bg-cartao px-6 py-3 font-medium hover:border-tinta">LinkedIn</a>
             <a href={perfil.github} className="rounded-full border border-linha bg-cartao px-6 py-3 font-medium hover:border-tinta">GitHub</a>
           </div>
@@ -59,37 +62,28 @@ export default function Inicio() {
 
       {/* O estágio: como eu fiz as entregas principais */}
       {entregas.length > 0 && (
-        <section className="rounded-[28px] bg-cartao px-6 py-12 md:px-12 lg:-mx-6 lg:pt-14 lg:pb-8 xl:-mx-14">
-          <div className="grid gap-10 lg:grid-cols-[290px_1fr] lg:gap-14">
-            <div>
-              <h2 className="titulo text-4xl md:text-5xl">{en ? "What I do in my internship" : "O que eu faço no estágio"}</h2>
-              <p className="mt-5 text-suave">
-                {en
-                  ? `${exp.cargo} at ${exp.empresa}, through ${exp.programa}, ${exp.periodo}.`
-                  : `${exp.cargo} no ${exp.empresa}, pela ${exp.programa}, de ${exp.periodo}.`}
-              </p>
-              <p className="mt-4">
-                {en ? (
-                  <>
-                    I build the API of <strong>MoveOn</strong>, the company’s people management system, with C#, ASP.NET Core, EF Core, and SQL Server, plus its Next.js screens.
-                  </>
-                ) : (
-                  <>
-                    Desenvolvo a API do <strong>MoveOn</strong>, o sistema de gestão de pessoas da empresa, com C#, ASP.NET Core, EF Core e SQL Server, e as telas em Next.js.
-                  </>
-                )}
-              </p>
-              <Link href="/projetos/moveon/" className="mt-6 inline-block font-medium text-destaque underline underline-offset-4 hover:text-tinta">
-                {en ? "See the MoveOn page" : "Ver a página do MoveOn"}
-              </Link>
-            </div>
-            <EntregasEstagio
-              areas={entregas}
-              rotulo={en ? "What I built in my internship" : "O que eu fiz no estágio"}
-              dica={en ? "Scroll for more" : "Role para ver mais"}
-            />
-          </div>
-        </section>
+        <EntregasEstagio areas={entregas}>
+          <h2 className="titulo text-4xl md:text-5xl">{en ? "What I do in my internship" : "O que eu faço no estágio"}</h2>
+          <p className="mt-5 text-suave">
+            {en
+              ? `${exp.cargo} at ${exp.empresa}, through ${exp.programa}, ${exp.periodo}.`
+              : `${exp.cargo} no ${exp.empresa}, pela ${exp.programa}, de ${exp.periodo}.`}
+          </p>
+          <p className="mt-4">
+            {en ? (
+              <>
+                I build the API of <strong>MoveOn</strong>, the company’s people management system, with C#, ASP.NET Core, EF Core, and SQL Server, plus its Next.js screens.
+              </>
+            ) : (
+              <>
+                Desenvolvo a API do <strong>MoveOn</strong>, o sistema de gestão de pessoas da empresa, com C#, ASP.NET Core, EF Core e SQL Server, e as telas em Next.js.
+              </>
+            )}
+          </p>
+          <Link href="/projetos/moveon/" className="mt-6 inline-block font-medium text-destaque underline underline-offset-4 hover:text-tinta">
+            {en ? "See the MoveOn page" : "Ver a página do MoveOn"}
+          </Link>
+        </EntregasEstagio>
       )}
 
       {/* Projetos */}
