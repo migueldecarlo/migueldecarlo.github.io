@@ -46,8 +46,8 @@ export const projetos: Projeto[] = [
     ],
     stack: ["csharp", "dotnet", "aspnet-core", "entity-framework", "sql-server", "github-actions", "git", "claude-code"],
     links: [
-      { rotulo: "Código", url: "https://github.com/migueldecarlogomes/expense-tracker-api" },
-      { rotulo: "Documentação da API", url: "https://migueldecarlogomes.github.io/expense-tracker-api/" },
+      { rotulo: "Código", url: "https://github.com/migueldecarlo/expense-tracker-api" },
+      { rotulo: "Documentação da API", url: "https://migueldecarlo.github.io/expense-tracker-api/" },
     ],
     observacao:
       "Para testar, basta rodar docker compose up --build e abrir localhost:8080. A documentação publicada mostra todos os endpoints. Desenvolvido com o Claude Code como par de programação.",
@@ -80,7 +80,7 @@ export const projetos: Projeto[] = [
     stack: ["nodejs", "typescript", "postgresql", "react-native", "github-actions", "git", "claude-code"],
     links: [
       { rotulo: "Abrir o app", url: "https://bardie-mu.vercel.app" },
-      { rotulo: "Repositório demonstrativo", url: "https://github.com/migueldecarlogomes/Bardie" },
+      { rotulo: "Repositório demonstrativo", url: "https://github.com/migueldecarlo/Bardie" },
     ],
     observacao:
       "Em teste com amigos (a primeira rodada teve 6 pessoas). O repositório público mostra a estrutura real do projeto; o código-fonte fica num repositório privado e eu mostro numa conversa. Desenvolvido com o Claude Code como par de programação.",
@@ -212,7 +212,7 @@ export const projetos: Projeto[] = [
   },
   {
     slug: "portfolio",
-    nome: "migueldecarlogomes.github.io",
+    nome: "migueldecarlo.github.io",
     logo: "/projetos/portfolio.svg?v=2",
     visibilidade: "Público",
     tipo: "Projeto pessoal · site",
@@ -230,7 +230,7 @@ export const projetos: Projeto[] = [
       "Um script em Node lê o Git, o GitHub e o Azure DevOps e gera os dados e o calendário de contribuições.",
     ],
     stack: ["nextjs", "typescript", "react", "nodejs", "github-actions"],
-    links: [{ rotulo: "Código", url: "https://github.com/migueldecarlogomes/migueldecarlogomes.github.io" }],
+    links: [{ rotulo: "Código", url: "https://github.com/migueldecarlo/migueldecarlo.github.io" }],
   },
 ];
 

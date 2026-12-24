@@ -4,7 +4,7 @@ import { stack } from "@/data/stack";
 
 export const dynamic = "force-static";
 
-const SITE = "https://migueldecarlogomes.github.io";
+const SITE = "https://migueldecarlo.github.io";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const caminhos = [

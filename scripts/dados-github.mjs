@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-export const USUARIO = "migueldecarlogomes";
+export const USUARIO = "migueldecarlo";
 export const URL_API = `https://github-contributions-api.jogruber.de/v4/${USUARIO}`;
 
 /** { "aaaa-mm-dd": contribuições } só com os dias que tiveram alguma. Se a API falhar, usa o último arquivo salvo. */

@@ -13,7 +13,7 @@ const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrai
 export const metadata: Metadata = {
   title: { default: `${perfil.nome}, ${perfil.cargo}`, template: `%s | ${perfil.nome}` },
   description: perfil.resumo,
-  metadataBase: new URL("https://migueldecarlogomes.github.io"),
+  metadataBase: new URL("https://migueldecarlo.github.io"),
   openGraph: {
     type: "website",
     locale: "pt_BR",

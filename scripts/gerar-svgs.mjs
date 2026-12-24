@@ -1,7 +1,7 @@
 // Gera as imagens SVG com a identidade do portfólio (tema escuro, Bricolage Grotesque + Instrument Sans):
 //   - public/contribuicoes.svg: calendário de commits, a partir de src/data/contribuicoes.json
 //   - as peças do README do perfil (banner, botões, títulos, cartões), se receber a pasta de destino:
-//       node scripts/gerar-svgs.mjs ../migueldecarlogomes/assets
+//       node scripts/gerar-svgs.mjs ../migueldecarlo/assets
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";

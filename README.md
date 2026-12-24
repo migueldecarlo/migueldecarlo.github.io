@@ -1,8 +1,8 @@
 # Portfólio — Miguel de Carlo Gomes
 
-Site: **https://migueldecarlogomes.github.io**
+Site: **https://migueldecarlo.github.io**
 
-Portfólio ligado ao [README do meu perfil do GitHub](https://github.com/migueldecarlogomes): cada badge de tecnologia de lá abre a página dela aqui, com o que ela é, como eu uso e em quais projetos.
+Portfólio ligado ao [README do meu perfil do GitHub](https://github.com/migueldecarlo): cada badge de tecnologia de lá abre a página dela aqui, com o que ela é, como eu uso e em quais projetos.
 
 ## Páginas
 

@@ -73,7 +73,7 @@ export function commitsPorMes() {
 // O calendário junta duas fontes: o gráfico do GitHub (API pública e gratuita, lida no navegador a cada visita)
 // e os commits do estágio, que ficam no Azure DevOps e vêm do script local (só contagens por dia).
 
-export const URL_API_GITHUB = "https://github-contributions-api.jogruber.de/v4/migueldecarlogomes?y=last";
+export const URL_API_GITHUB = "https://github-contributions-api.jogruber.de/v4/migueldecarlo?y=last";
 export const diasEstagio = (dados as { diasEstagio?: Record<string, number> }).diasEstagio ?? {};
 export const githubNoBuild = github as { atualizadoEm: string; dias: Record<string, number> };
 

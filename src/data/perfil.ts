@@ -2,12 +2,12 @@ import type { Json } from "@/components/Resposta";
 
 export const perfil = {
   nome: "Miguel de Carlo Gomes",
-  usuario: "migueldecarlogomes",
-  avatar: "https://avatars.githubusercontent.com/migueldecarlogomes?s=460",
+  usuario: "migueldecarlo",
+  avatar: "https://avatars.githubusercontent.com/migueldecarlo?s=460",
   cargo: "Desenvolvedor Back-end .NET",
   cidade: "Curitiba, PR",
   email: "migueldecarlogomes22@gmail.com",
-  github: "https://github.com/migueldecarlogomes",
+  github: "https://github.com/migueldecarlo",
   linkedin: "https://www.linkedin.com/in/migueldecarlogomes",
   curriculo: "/miguel-de-carlo-gomes-cv.pdf",
   resumo:
