@@ -98,59 +98,64 @@ export const projetos: Projeto[] = [
     problema:
       "O RH precisa saber quem está em qual equipe, quem lidera quem, quem entrou e quem saiu, e acompanhar indicadores como o turnover. O MoveOn junta tudo isso num lugar só.",
     solucao: [
-      "Entrego funcionalidades de ponta a ponta, da API até a tela, com code review em cada pull request. Os números de commits e PRs ficam no quadro “Minhas contribuições”, sempre atualizados.",
+      "Cuido da funcionalidade inteira: modelo no banco, regra na API e tela, com code review em cada pull request. Abaixo, como fiz as partes principais.",
     ],
     areas: [
       {
-        titulo: "Organograma e equipes",
+        titulo: "Organograma",
         itens: [
-          "Organograma interativo: hierarquia de líderes e equipes montada na API, sem deixar ninguém virar chefe do próprio chefe, com fotos, zoom e filtro por unidade de negócio.",
-          "Gestão de lideranças: líder em várias equipes, frentes de liderança por time e diferença entre líder direto e líder de equipe.",
-          "Gerenciador de lideranças da equipe e redesign da tela de equipes.",
-          "Animação de expandir e recolher o organograma, com zoom suave e otimização de performance.",
-          "Criação automática de equipes e vínculo de equipes por unidade de negócio.",
+          "A API monta a árvore com EF Core: o superior de cada pessoa sai por prioridade (líder direto, gestor, gestor da equipe).",
+          "Antes de responder, percorre a cadeia de chefia com um HashSet para cortar ciclos e devolve só nós e arestas.",
+          "Na tela, React Flow desenha e Dagre posiciona. O layout só é recalculado quando a estrutura muda e, acima de 150 nós, só o que está visível é renderizado.",
+          "A câmera enquadra a equipe aberta, com zoom e duração calculados pela distância até ela.",
         ],
       },
       {
-        titulo: "Cadastro e importação de colaboradores",
+        titulo: "Importação por CSV",
         itens: [
-          "Importação em lote por planilha CSV, com prévia antes de salvar, leitura dinâmica das colunas e checagem de duplicados.",
-          "Carga histórica de desligados e de readmitidos.",
-          "Username automático a partir do e-mail ou do nome, validação de cidades e estados e e-mail pessoal do colaborador.",
-          "Escala e modelo de trabalho, ajuda de custo e tempo de casa na lista de colaboradores.",
-          "Telas de cadastro e edição (CRUD), perfil do colaborador e lista com rolagem infinita e gerenciador de colunas.",
+          "Criei a prévia: a API valida CPF, equipe, líder e duplicados (no banco e no próprio arquivo) antes de gravar.",
+          "As tabelas de apoio vão para dicionários em memória, sem uma consulta ao banco por linha.",
+          "A gravação usa uma transação com savepoint: um erro desfaz só a linha dele. Líderes que aparecem mais abaixo no arquivo são ligados no final.",
         ],
       },
       {
-        titulo: "Vida contratual",
+        titulo: "Turnover e dashboard",
         itens: [
-          "Fluxo de readmissão com linha do tempo interativa do histórico contratual.",
-          "Aba de gestão contratual e edição de dados contratuais sem precisar gerar movimentação.",
-          "Centro de custo e vantagens para prestadores PJ, com regra não acumulativa, ciclo pela data de uso e alerta de quem está sem data de início.",
+          "Endpoint que calcula a taxa de saída em até 90 dias e de 91 a 180, sobre o total de contratados.",
+          "Agrupamentos em LINQ por função, nível, motivo e mês, com filtros por unidade, equipe e contrato.",
+          "O dashboard de RH consultava o banco várias vezes para cada mês (N+1). Troquei por poucas consultas com AsNoTracking.",
         ],
       },
       {
-        titulo: "Indicadores de RH",
+        titulo: "Erros, segurança e testes",
         itens: [
-          "Dashboard de turnover, com a taxa de saídas nos primeiros 90 a 180 dias e filtros por contrato, iniciativa e mês de admissão.",
-          "Indicadores de saídas e painel de saúde da base de dados.",
+          "Um único ponto traduz exceções do EF Core e do SQL Server (chave estrangeira, duplicado, deadlock) em status HTTP e mensagem por campo.",
+          "Limite de requisições no login, CORS com origens definidas e permissões por perfil.",
+          "Mais de 40 testes em xUnit para importação, erros, permissões e regras de contrato.",
+          "Erro 500 na lista de equipes: o EF Core rastreava líderes de outras equipes. Resolvi com AsNoTracking e ajuste no AutoMapper.",
+        ],
+      },
+      {
+        titulo: "Contratos e histórico",
+        itens: [
+          "A readmissão reativa o mesmo cadastro e grava uma movimentação com equipe, função e líder de antes e depois. A linha do tempo sai desses registros.",
+          "Vantagens de PJ por ciclo anual: a API acha o ciclo pela data de uso e recusa uso repetido ou fora do prazo.",
+          "Contratos e aditivos de PJ, com alerta de renovação.",
+        ],
+      },
+      {
+        titulo: "Outras entregas",
+        itens: [
+          "API de integração com outros sistemas, com paginação e busca só do que mudou desde a última sincronização.",
+          "Perfil Admin RH com permissões próprias e administração das tabelas de parâmetros, com inativação e lixeira.",
           "Busca global, alertas para o RH, exportações e ações em lote.",
-          "Modernização visual do sistema, com ajustes de layout no modo escuro.",
-        ],
-      },
-      {
-        titulo: "Administração e segurança",
-        itens: [
-          "Perfil Admin RH com permissões próprias e ocultação das contas administrativas nas telas do dia a dia.",
-          "Tela de administração de parâmetros (tabelas de domínio) com inativação e lixeira do admin.",
-          "API de integração externa, padronização das mensagens de erro e reforço de segurança da API.",
-          "Correção de bugs em produção: erros 500, chaves estrangeiras, datas fora do limite no SQL Server e registro do token JWT.",
         ],
       },
     ],
     destaquesTecnicos: [
-      "Funcionalidades entregues de ponta a ponta: endpoint em ASP.NET Core, modelo no Entity Framework Core e tela em Next.js.",
-      "Correção de bugs reais, como erros 500 na listagem de equipes e problemas de chave estrangeira e de data no SQL Server.",
+      "API em ASP.NET Core 8 com Entity Framework Core e SQL Server; tela em Next.js com React Query.",
+      "As regras ficam na API (hierarquia, turnover, ciclos de contrato). A tela recebe o resultado pronto e cuida só de mostrar.",
+      "Consultas só de leitura usam AsNoTracking, para o EF Core não rastrear o que não vai ser salvo.",
       "Trabalho em time com Scrum, code review e fluxo develop → main no Azure DevOps.",
     ],
     stack: ["csharp", "dotnet", "aspnet-core", "entity-framework", "sql-server", "nextjs", "typescript", "azure-devops", "rider"],
@@ -170,39 +175,37 @@ export const projetos: Projeto[] = [
     problema:
       "Os colaboradores compram lanches dentro da empresa, e alguém precisava saber quem comprou, receber o pagamento e cuidar do estoque. No SnackPay a pessoa se identifica, escolhe o lanche e paga por Pix, e o administrador acompanha estoque, usuários e extrato.",
     solucao: [
-      "Projeto feito em equipe na Escola de TI BNE. Desenvolvi o reconhecimento facial junto com o time e também trabalhei na API e na tela do login e do fluxo de compra.",
+      "Projeto feito em equipe na Escola de TI BNE, assim como o reconhecimento facial. Minha parte foi ligar a biometria ao login central da empresa, fazer a tela de cadastro do rosto e trabalhar no fluxo de compra por Pix.",
     ],
     areas: [
       {
-        titulo: "Login e reconhecimento facial",
+        titulo: "Reconhecimento facial no SnackPay",
         itens: [
-          "Integração do login e do cadastro da biometria facial com o sistema de login central da empresa, com migração segura dos usuários que já existiam.",
-          "Criação automática do usuário no primeiro acesso e recuperação de senha sincronizada com o login central.",
-          "Aviso para cadastrar o rosto, menu que muda conforme o perfil da pessoa e ajuste da precisão do reconhecimento facial.",
+          "Desenvolvido em equipe. Na API em ASP.NET Core, liguei o cadastro e o login pelo rosto ao login central da empresa.",
+          "O navegador transforma o rosto num vetor de 1.024 números, e a API procura o cadastro mais próximo.",
+          "Fiz a tela de cadastro do rosto em Next.js, o endpoint que diz se a pessoa já tem rosto cadastrado e um ajuste no limite de semelhança.",
+          "Migrei os usuários existentes para o login central só com leitura na base antiga.",
         ],
       },
       {
-        titulo: "Compras e Pix",
+        titulo: "Compra por Pix",
         itens: [
-          "Fluxo de compra unificado na tela, sempre ligado ao usuário que está logado.",
-          "Correções na compra por Pix: chave estrangeira ao iniciar a compra e a sincronização do usuário tirada de dentro da transação, para o SQL Server não abortar a compra.",
-          "Compras e extrato sincronizados com os novos IDs de usuário e com as contas antigas, pelo e-mail.",
-          "Mensagens de erro tratadas com segurança no carrinho.",
+          "A sincronização do usuário rodava dentro da transação da compra, e uma falha nela fazia o SQL Server abortar tudo. Passei para antes da transação.",
+          "Compras e extrato antigos continuam aparecendo: a API liga a conta antiga à nova pelo e-mail.",
+          "Um só fluxo de compra na tela, sempre no nome de quem está logado.",
         ],
       },
       {
         titulo: "Tablet e publicação",
         itens: [
-          "Tela do tablet de autoatendimento.",
-          "Configuração por variáveis de ambiente da API e do Pix, e endereço da API descoberto pelo domínio.",
-          "Ajustes na publicação em Kubernetes (AKS), logoff e remoção do login com Google.",
+          "Tela do tablet de autoatendimento, em equipe.",
+          "API e Pix configurados por variáveis de ambiente, com ajustes no deploy em Kubernetes (AKS).",
         ],
       },
     ],
     destaquesTecnicos: [
       "API em ASP.NET Core 8 com Entity Framework Core e SQL Server; tela em Next.js com React Query, React Hook Form e Zod.",
-      "Reconhecimento facial no navegador, com o cadastro da biometria guardado pela API.",
-      "Cuidado com transações no banco: o que não faz parte da compra fica fora da transação.",
+      "Na transação da compra entra só o que é da compra. O resto roda antes, para uma falha de fora não cancelar o pedido.",
       "Trabalho em equipe com code review em cada pull request no Azure DevOps e publicação em contêiner no Kubernetes.",
     ],
     stack: ["csharp", "dotnet", "aspnet-core", "entity-framework", "sql-server", "nextjs", "react", "typescript", "azure-devops"],

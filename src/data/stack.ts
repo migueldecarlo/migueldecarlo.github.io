@@ -62,7 +62,7 @@ export const stack: Tecnologia[] = [
     comoUso: [
       "Desenvolvo endpoints REST do MoveOn: colaboradores, equipes, organograma, importação em lote, turnover e readmissão.",
       "Trabalho com autenticação JWT e perfis de permissão (Master, Admin, Admin RH).",
-      "Ajudei a padronizar as respostas de erro da API e a reforçar a segurança dos endpoints.",
+      "Centralizei o tratamento de erros da API: exceções do EF Core e do SQL Server viram status HTTP e mensagem por campo.",
       "No Expense Tracker API, fiz 16 endpoints com controllers, validação dos dados, erros em ProblemDetails e documentação OpenAPI.",
     ],
     projetos: ["expense-tracker", "moveon"],
@@ -78,7 +78,7 @@ export const stack: Tecnologia[] = [
       "Entity Framework Core é um ORM: ele traduz classes C# em tabelas do banco e consultas LINQ em SQL, para que o código fale com o banco sem escrever SQL à mão o tempo todo.",
     comoUso: [
       "Modelo entidades e relacionamentos do MoveOn (colaborador, equipe, líder direto, unidade de negócio, histórico contratual).",
-      "Corrigi um erro 500 na listagem de equipes desativando o tracking de entidades que não precisavam ser rastreadas.",
+      "Troquei as várias consultas por mês do dashboard (N+1) por poucas consultas com AsNoTracking, e corrigi um erro 500 causado por tracking na lista de equipes.",
       "Resolvi violações de chave estrangeira ao desvincular líderes de equipes.",
       "No Expense Tracker API, uso migrations e consultas LINQ com GroupBy e filtros, que o EF Core transforma em GROUP BY no banco.",
     ],

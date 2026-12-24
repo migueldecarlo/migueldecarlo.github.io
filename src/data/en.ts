@@ -123,60 +123,65 @@ export const projetosEn: Record<string, ProjetoTraducao> = {
     problema:
       "HR needs clear visibility into who belongs to each team, reporting lines, hires and offboarding, and key metrics like turnover. MoveOn brings all of that into a single platform.",
     solucao: [
-      "I ship features end to end, from API endpoints to Next.js screens, with code review on every pull request. Commit and PR counts are tracked live in the “My contributions” card.",
+      "I own features end to end: database model, API rules, and UI, with code review on every pull request. Below is how I built the main parts.",
     ],
     areas: [
       {
-        titulo: "Org chart and teams",
+        titulo: "Org chart",
         itens: [
-          "Interactive org chart: leader and team hierarchy assembled on the API with cycle prevention (nobody can become their own manager's manager), photos, zoom, and business-unit filters.",
-          "Leadership management: managers across multiple teams, leadership tracks per team, and distinction between direct manager and team lead.",
-          "Team leadership manager and full redesign of the teams screen.",
-          "Smooth expand/collapse animations in the org chart with fluid zoom and performance optimizations.",
-          "Automatic team creation and linking teams to business units.",
+          "The API builds the tree with EF Core: each person's superior is resolved by priority (direct leader, manager, team manager).",
+          "Before responding, it walks the reporting chain with a HashSet to cut cycles and returns only nodes and edges.",
+          "In the UI, React Flow draws and Dagre positions. Layout is recomputed only when the structure changes and, above 150 nodes, only what is visible gets rendered.",
+          "The camera frames the team you open, with zoom and duration based on how far away it is.",
         ],
       },
       {
-        titulo: "Employee records and bulk import",
+        titulo: "CSV import",
         itens: [
-          "Bulk CSV spreadsheet import with preview before saving, dynamic column mapping, and duplicate detection.",
-          "Historical data loads for offboarded and rehired employees.",
-          "Automatic username generation from email or name, city/state validation, and personal email support.",
-          "Work schedule and model, stipend, and tenure shown directly in the employee directory.",
-          "Create/edit screens (CRUD), employee profile page, and infinite-scroll directory with customizable columns.",
+          "I built the preview step: the API validates CPF (Brazilian tax ID), team, leader, and duplicates (in the database and in the file itself) before saving.",
+          "Lookup tables are loaded into in-memory dictionaries, so there isn't one database query per row.",
+          "Saving uses a transaction with savepoints: an error rolls back only its own row. Leaders that appear further down the file are linked at the end.",
         ],
       },
       {
-        titulo: "Contract lifecycle",
+        titulo: "Turnover and dashboard",
         itens: [
-          "Rehire workflow with an interactive timeline of full contract history.",
-          "Contract management tab allowing contract edits without generating unnecessary movement records.",
-          "Cost centers and benefits for contractors, with non-cumulative rules, usage-date cycles, and alerts for missing start dates.",
+          "Endpoint that calculates the exit rate within 90 days and from 91 to 180, over total hires.",
+          "LINQ groupings by role, level, reason, and month, with filters by business unit, team, and contract.",
+          "The HR dashboard queried the database several times for each month (N+1). I replaced that with a few AsNoTracking queries.",
         ],
       },
       {
-        titulo: "HR analytics",
+        titulo: "Errors, security, and tests",
         itens: [
-          "Turnover dashboard tracking early attrition (90–180 days) with filters by contract type, initiative, and hire month.",
-          "Offboarding indicators and database health panel.",
+          "A single place translates EF Core and SQL Server exceptions (foreign key, duplicate, deadlock) into HTTP status codes and per-field messages.",
+          "Rate limiting on login, CORS with explicit origins, and role-based permissions.",
+          "40+ xUnit tests covering imports, errors, permissions, and contract rules.",
+          "500 error on the team list: EF Core was tracking leaders from other teams. Fixed with AsNoTracking and an AutoMapper change.",
+        ],
+      },
+      {
+        titulo: "Contracts and history",
+        itens: [
+          "Rehiring reactivates the same record and saves a movement with team, role, and leader before and after. The timeline is built from those records.",
+          "Contractor benefits per yearly cycle: the API finds the cycle from the usage date and rejects repeated or out-of-period use.",
+          "Contractor agreements and amendments, with renewal alerts.",
+        ],
+      },
+      {
+        titulo: "Other deliveries",
+        itens: [
+          "Integration API for other systems, with paging and fetching only what changed since the last sync.",
+          "HR Admin role with its own permissions, and management of parameter tables with deactivation and a trash bin.",
           "Global search, HR alerts, exports, and bulk actions.",
-          "Visual modernization across the platform, including dark-mode layout fixes.",
-        ],
-      },
-      {
-        titulo: "Administration and security",
-        itens: [
-          "Dedicated HR Admin role with granular permissions and administrative accounts hidden from day-to-day views.",
-          "Domain parameter administration screen with soft deactivation and admin trash bin.",
-          "External integration API, standardized error responses, and API security hardening.",
-          "Production bug fixes: HTTP 500 errors, foreign key violations, out-of-range SQL Server dates, and JWT token registration.",
         ],
       },
     ],
     destaquesTecnicos: [
-      "End-to-end feature delivery: ASP.NET Core endpoint, Entity Framework Core model, and Next.js UI.",
-      "Real production debugging, including 500 errors in team listings, foreign key constraints, and SQL Server date overflows.",
-      "Team collaboration using Scrum, pull request code reviews, and develop → main workflow in Azure DevOps.",
+      "ASP.NET Core 8 API with Entity Framework Core and SQL Server; Next.js UI with React Query.",
+      "Rules live in the API (hierarchy, turnover, contract cycles). The UI receives the finished result and only displays it.",
+      "Read-only queries use AsNoTracking, so EF Core doesn't track what won't be saved.",
+      "Teamwork with Scrum, code review, and a develop → main flow in Azure DevOps.",
     ],
     observacao: "Internal system: source code and screenshots are private. This page covers only the features and my contributions.",
   },
@@ -187,40 +192,38 @@ export const projetosEn: Record<string, ProjetoTraducao> = {
     problema:
       "Employees buy snacks at the office, so the company needed an effortless way to identify buyers, collect payments, and track stock. With SnackPay, people identify themselves, pick snacks, and pay via Pix while admins monitor inventory, users, and statements.",
     solucao: [
-      "Team project built during Escola de TI BNE. I built the facial recognition together with the team and also worked on the API and UI for sign-in and the checkout flow.",
+      "Team project built at Escola de TI BNE, including the facial recognition. My part was connecting the biometrics to the company's central login, building the face enrollment screen, and working on the Pix checkout flow.",
     ],
     areas: [
       {
-        titulo: "Login and facial recognition",
+        titulo: "Facial recognition in SnackPay",
         itens: [
-          "Integrated authentication and facial biometric enrollment with the company's central SSO, safely migrating existing accounts.",
-          "Automatic user provisioning on first sign-in and password recovery synced with the central login.",
-          "Face-enrollment prompts, role-aware navigation menus, and facial recognition accuracy tuning.",
+          "Built as a team. In the ASP.NET Core API, I connected face enrollment and face login to the company's central login.",
+          "The browser turns the face into a vector of 1,024 numbers, and the API looks for the closest enrolled match.",
+          "I built the face enrollment screen in Next.js, the endpoint that tells whether a person already has a face enrolled, and tuned the similarity threshold.",
+          "I migrated existing users to the central login with read-only access to the old database.",
         ],
       },
       {
-        titulo: "Checkout and Pix payments",
+        titulo: "Pix checkout",
         itens: [
-          "Unified checkout flow in the UI, always tied to the authenticated user.",
-          "Pix checkout fixes: resolved foreign key issues on order creation and moved user sync outside the database transaction so SQL Server wouldn't abort purchases.",
-          "Orders and statements reconciled across new user IDs and legacy accounts by email.",
-          "Safe error handling and user-friendly messaging in the cart.",
+          "User sync ran inside the purchase transaction, and a failure there made SQL Server abort everything. I moved it to before the transaction.",
+          "Old purchases and statements still show up: the API links the old account to the new one by email.",
+          "A single checkout flow in the UI, always under the signed-in user.",
         ],
       },
       {
-        titulo: "Tablet kiosk and deployment",
+        titulo: "Tablet and deployment",
         itens: [
-          "Dedicated self-service tablet interface.",
-          "Environment-based configuration for API and Pix credentials with domain-based API discovery.",
-          "Kubernetes (AKS) deployment adjustments, sign-out flow, and removal of Google login.",
+          "Self-service tablet screen, built with the team.",
+          "API and Pix configured through environment variables, plus changes to the Kubernetes (AKS) deployment.",
         ],
       },
     ],
     destaquesTecnicos: [
-      "ASP.NET Core 8 API with Entity Framework Core and SQL Server; Next.js front-end using React Query, React Hook Form, and Zod.",
-      "In-browser facial recognition backed by biometric enrollment stored via the API.",
-      "Careful database transaction boundaries: keeping non-purchase side effects outside checkout transactions.",
-      "Team workflow with code reviews on every Azure DevOps pull request and containerized Kubernetes deployment.",
+      "ASP.NET Core 8 API with Entity Framework Core and SQL Server; Next.js UI with React Query, React Hook Form, and Zod.",
+      "Only purchase data goes into the purchase transaction. Everything else runs first, so an outside failure doesn't cancel the order.",
+      "Teamwork with code review on every Azure DevOps pull request and containerized deployment on Kubernetes.",
     ],
     observacao: "Internal team project from Escola de TI BNE: source code and UI screenshots are private. This page summarizes the features and my part.",
   },
@@ -278,7 +281,7 @@ export const stackEn: Record<string, TecnologiaTraducao> = {
     comoUso: [
       "Build REST endpoints for MoveOn: employees, teams, org chart, bulk imports, turnover, and rehires.",
       "Work with JWT authentication and role-based permissions (Master, Admin, HR Admin).",
-      "Helped standardize API error responses and harden endpoint security.",
+      "Centralized API error handling: EF Core and SQL Server exceptions become HTTP status codes and per-field messages.",
       "In Expense Tracker API, I built 16 endpoints with controllers, input validation, ProblemDetails errors, and OpenAPI docs.",
     ],
   },
@@ -288,7 +291,7 @@ export const stackEn: Record<string, TecnologiaTraducao> = {
       "Entity Framework Core is an ORM: it maps C# classes to database tables and translates LINQ queries into SQL so code interacts with the database without hand-writing SQL everywhere.",
     comoUso: [
       "Model MoveOn entities and relationships (employees, teams, direct managers, business units, contract history).",
-      "Fixed a 500 error in team listings by disabling change tracking on read-only queries.",
+      "Replaced the dashboard's several queries per month (N+1) with a few AsNoTracking queries, and fixed a 500 error caused by tracking on the team list.",
       "Resolved foreign key violations when unlinking managers from teams.",
       "In Expense Tracker API, I use migrations and LINQ queries with GroupBy and filters, which EF Core turns into a GROUP BY in the database.",
     ],

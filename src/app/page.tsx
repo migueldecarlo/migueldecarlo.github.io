@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ContribuicoesAoVivo } from "@/components/ContribuicoesAoVivo";
+import { EntregasEstagio } from "@/components/EntregasEstagio";
 import { IconeTec } from "@/components/IconeTec";
 import { useIdioma } from "@/components/Idioma";
 import { LinhaProjeto } from "@/components/LinhaProjeto";
@@ -14,8 +15,9 @@ import { categorias, stack } from "@/data/stack";
 export default function Inicio() {
   const { idioma } = useIdioma();
   const en = idioma === "en";
-  const moveon = projeto("moveon");
-  const moveonAreas = en ? (projetosEn.moveon.areas ?? moveon?.areas) : moveon?.areas;
+  const areasDe = (slug: string) => (en ? projetosEn[slug]?.areas : undefined) ?? projeto(slug)?.areas ?? [];
+  // As 5 áreas principais do MoveOn e a biometria do SnackPay. As páginas dos projetos têm a lista completa.
+  const entregas = [...areasDe("moveon").slice(0, 5), ...areasDe("snackpay").slice(0, 1)];
   const exp = en ? experienciaEn : experiencia;
 
   return (
@@ -55,10 +57,10 @@ export default function Inicio() {
         <Resposta rotas={en ? rotasApiEn : rotasApi} />
       </section>
 
-      {/* O estágio, com tudo o que eu entreguei agrupado por área */}
-      {moveonAreas && (
-        <section className="rounded-[28px] bg-cartao px-6 py-12 md:px-12 md:py-16">
-          <div className="grid gap-6 md:grid-cols-[1fr_1.6fr] md:gap-12">
+      {/* O estágio: como eu fiz as entregas principais */}
+      {entregas.length > 0 && (
+        <section className="rounded-[28px] bg-cartao px-6 py-12 md:px-12 lg:-mx-6 lg:pt-14 lg:pb-8 xl:-mx-14">
+          <div className="grid gap-10 lg:grid-cols-[290px_1fr] lg:gap-14">
             <div>
               <h2 className="titulo text-4xl md:text-5xl">{en ? "What I do in my internship" : "O que eu faço no estágio"}</h2>
               <p className="mt-5 text-suave">
@@ -69,11 +71,11 @@ export default function Inicio() {
               <p className="mt-4">
                 {en ? (
                   <>
-                    I work on <strong>MoveOn</strong>, the company’s internal people management platform, shipping every feature from the C# API to the Next.js UI.
+                    I build the API of <strong>MoveOn</strong>, the company’s people management system, with C#, ASP.NET Core, EF Core, and SQL Server, plus its Next.js screens.
                   </>
                 ) : (
                   <>
-                    Trabalho no <strong>MoveOn</strong>, o sistema de gestão de pessoas da empresa, entregando cada funcionalidade da API em C# até a tela em Next.js.
+                    Desenvolvo a API do <strong>MoveOn</strong>, o sistema de gestão de pessoas da empresa, com C#, ASP.NET Core, EF Core e SQL Server, e as telas em Next.js.
                   </>
                 )}
               </p>
@@ -81,16 +83,11 @@ export default function Inicio() {
                 {en ? "See the MoveOn page" : "Ver a página do MoveOn"}
               </Link>
             </div>
-            <div className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
-              {moveonAreas.map((a) => (
-                <div key={a.titulo}>
-                  <h3 className="titulo text-2xl">{a.titulo}</h3>
-                  <ul className="lista mt-3 text-[15px] leading-relaxed text-suave">
-                    {a.itens.slice(0, 3).map((i) => <li key={i}>{i}</li>)}
-                  </ul>
-                </div>
-              ))}
-            </div>
+            <EntregasEstagio
+              areas={entregas}
+              rotulo={en ? "What I built in my internship" : "O que eu fiz no estágio"}
+              dica={en ? "Scroll for more" : "Role para ver mais"}
+            />
           </div>
         </section>
       )}

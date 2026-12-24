@@ -15,7 +15,7 @@ export function LinhaProjeto({ p }: { p: Projeto }) {
 
   return (
     <li className="border-t border-linha">
-      <Link href={`/projetos/${p.slug}/`} className="group grid gap-4 py-8 md:grid-cols-[1fr_1.3fr] md:gap-10">
+      <Link href={`/projetos/${p.slug}/`} className="group grid grid-cols-1 gap-4 py-8 md:grid-cols-[1fr_1.3fr] md:gap-10">
         <div className="flex items-start gap-5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={p.logo} alt="" width={64} height={64} className="mt-1 h-14 w-14 shrink-0 rounded-2xl md:h-16 md:w-16" />

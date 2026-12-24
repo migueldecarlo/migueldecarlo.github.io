@@ -66,6 +66,12 @@ body {
   background: var(--color-destaque);
 }
 
+/* Caixa com rolagem própria (entregas do estágio) */
+.rolagem {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-destaque) var(--color-linha);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { animation: none !important; transition: none !important; }
